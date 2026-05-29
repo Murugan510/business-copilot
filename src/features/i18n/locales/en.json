@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "Business Copilot",
+    "tagline": "Ask questions. Get insights. No dashboards to learn."
+  },
+  "nav": {
+    "home": "Home",
+    "ask": "Ask"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ta": "தமிழ்"
+  },
+  "landing": {
+    "eyebrow": "Business Copilot",
+    "title": "Business Copilot",
+    "subtitle": "Ask questions. Get insights. No dashboards to learn.",
+    "body": "Your business intelligence companion. Ask in plain language and explore evidence-backed answers—no dashboard training required.",
+    "cta": "Open workspace"
+  },
+  "ask": {
+    "title": "Ask",
+    "subtitle": "Your business intelligence companion — ask a question, get an answer, explore the evidence."
+  },
+  "voice": {
+    "listening": "Listening...",
+    "startListening": "Start voice input",
+    "stopListening": "Stop voice input",
+    "listen": "Listen",
+    "stop": "Stop",
+    "stopNarration": "Stop narration"
+  },
+  "chat": {
+    "title": "Conversation",
+    "subtitle": "Question → answer → evidence",
+    "workspaceTitle": "Ask your business",
+    "workspaceSubtitle": "Type, speak, or pick a question below",
+    "emptyHint": "Pick a question above or use the microphone to get started.",
+    "emptyTitle": "Ask a business question",
+    "emptyDescription": "Ask a business question to start exploring insights.",
+    "placeholder": "Ask about sales, products, regions, or channels…",
+    "send": "Send message",
+    "typing": "Analyzing"
+  },
+  "insight": {
+    "canvasTitle": "Insight canvas",
+    "canvasSubtitle": "Evidence from your latest question",
+    "updating": "Updating",
+    "enhancing": "Enhancing insights...",
+    "aiEnhanced": "AI Enhanced",
+    "observationsTitle": "Business observations",
+    "emptyTitle": "Your insight canvas",
+    "emptyDescription": "Ask a business question to start exploring insights. Evidence and KPIs will appear here after each answer.",
+    "metricsTitle": "Key metrics",
+    "metricsSubtitle": "Supporting numbers for this answer",
+    "chartsTitle": "Visual evidence",
+    "chartsSubtitle": "Charts that support this insight",
+    "followUpTitle": "Explore further",
+    "followUpSubtitle": "Suggested next questions",
+    "kpi": {
+      "total_revenue": "Total revenue",
+      "target_attainment": "Target attainment",
+      "jan_to_mar_change": "Jan → Mar change",
+      "top_product_revenue": "Top product revenue",
+      "electronics_share": "Electronics share (top 5)",
+      "catalog_coverage": "Top 5 share of Q1",
+      "leader_revenue": "Leading region revenue",
+      "leader_share": "Leading region share",
+      "leader_target_attainment": "Leader target attainment",
+      "prior_week_revenue": "Prior week revenue",
+      "decline_week_revenue": "Decline week revenue",
+      "week_over_week_change": "Week-over-week change",
+      "online_share": "Online share of Q1",
+      "online_jan_to_mar": "Online Jan → Mar growth",
+      "online_target_attainment": "Online target attainment",
+      "revenue": "Revenue",
+      "growth": "Growth",
+      "units": "Units",
+      "region": "Region",
+      "products": "Products",
+      "channel": "Channel"
+    },
+    "momentum": {
+      "improved": "improved",
+      "softened": "softened"
+    },
+    "decline": {
+      "fell": "fell",
+      "rose": "rose"
+    },
+    "defaults": {
+      "topProduct": "Top product",
+      "leaderRegion": "South",
+      "topChannel": "Retail"
+    },
+    "templates": {
+      "sales_overview": {
+        "summary": "Q1 closed at {{totalRevenue}} with {{targetAttainment}} of plan. Momentum {{momentumLabel}} at {{janToMarChange}} from January to March."
+      },
+      "top_products": {
+        "summary": "{{topProduct}} leads the quarter at {{topProductRevenue}}. Electronics make up {{electronicsShare}} of the top-five mix."
+      },
+      "regional_performance": {
+        "summary": "{{leaderRegion}} is the strongest region at {{leaderRevenue}} ({{leaderShare}} of Q1, {{leaderTargetAttainment}} of its target)."
+      },
+      "revenue_decline": {
+        "summary": "Revenue {{declineDirection}} {{weekOverWeekChange}} in the Feb 10–16 window vs the prior week ({{priorWeekRevenue}} → {{declineWeekRevenue}})."
+      },
+      "channel_mix": {
+        "summary": "Online reached {{onlineShare}} of Q1 and grew {{onlineGrowth}} Jan–Mar. {{topChannel}} remains the largest channel by revenue."
+      }
+    },
+    "followUps": {
+      "sales_overview": [
+        "Show regional performance",
+        "Compare with last quarter",
+        "Show top products"
+      ],
+      "top_products": [
+        "Show regional performance",
+        "Give me a Q1 sales overview",
+        "Why did revenue decline in February?"
+      ],
+      "regional_performance": [
+        "Show channel mix",
+        "Compare with last quarter",
+        "Show top products"
+      ],
+      "revenue_decline": [
+        "Give me a Q1 sales overview",
+        "Show regional performance",
+        "Show channel mix"
+      ],
+      "channel_mix": [
+        "Give me a Q1 sales overview",
+        "Show regional performance",
+        "Show top products"
+      ]
+    }
+  },
+  "charts": {
+    "sales_overview": "Revenue trend over the last 90 days",
+    "top_products": "Estimated revenue by top products",
+    "regional_performance": "Revenue contribution by region",
+    "revenue_decline": "Weekly revenue comparison during the decline period",
+    "revenue_declineComparison": "{{label}}: {{change}} week-over-week",
+    "channel_mix": "Revenue share by sales channel",
+    "axis": {
+      "date": "Date",
+      "revenue": "Revenue (₹)",
+      "region": "Region",
+      "period": "Period"
+    }
+  },
+  "starterQuestions": [
+    "How are sales this month?",
+    "Show top products",
+    "Show regional performance",
+    "Why did revenue drop?",
+    "Show channel mix"
+  ],
+  "errors": {
+    "emptyQuestion": "Please enter a question.",
+    "unsupported": "I could not understand that question. Try asking about sales, products, regions, channels, or revenue trends.",
+    "processing": "Something went wrong while processing your question. Please try again.",
+    "assistantErrorHint": "could not understand",
+    "processingErrorHint": "Something went wrong"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "cta": "Back to home"
+  }
+}
