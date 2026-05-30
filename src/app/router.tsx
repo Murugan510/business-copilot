@@ -1,24 +1,13 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 
-import { AppShell } from '@/components/layout'
-import { AskWorkspacePage, LandingPage, NotFoundPage } from '@/pages'
+import { CompanionPage, HomePage, NotFoundPage } from '@/pages'
 
-export const router = createBrowserRouter([
-  {
-    element: <AppShell />,
-    children: [
-      {
-        path: '/',
-        element: <LandingPage />,
-      },
-      {
-        path: '/ask',
-        element: <AskWorkspacePage />,
-      },
-      {
-        path: '*',
-        element: <NotFoundPage />,
-      },
-    ],
-  },
-])
+export function AppRouter() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/companion" element={<CompanionPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  )
+}

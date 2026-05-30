@@ -6,12 +6,7 @@ import { resolveDefaultExport } from './plotlyInterop'
 
 const createPlotlyComponent = resolveDefaultExport(createPlotlyComponentModule)
 const Plotly = resolveDefaultExport(PlotlyModule)
-
-if (typeof createPlotlyComponent !== 'function') {
-  throw new Error('react-plotly.js/factory did not export createPlotlyComponent')
-}
-
-const Plot = createPlotlyComponent(Plotly)
+const Plot = createPlotlyComponent(Plotly as never)
 
 type PlotlyPlotProps = ComponentProps<typeof Plot>
 

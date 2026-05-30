@@ -1,5 +1,5 @@
 {
-  "name": "business-copilot",
+  "name": "mitra",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,9 +9,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
@@ -20,9 +18,7 @@
     "framer-motion": "^12.40.0",
     "i18next": "^26.3.0",
     "lucide-react": "^1.17.0",
-    "plotly.js": "^3.5.1",
     "plotly.js-dist-min": "^3.5.1",
-    "radix-ui": "^1.4.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-i18next": "^17.0.8",
@@ -50,7 +46,6 @@
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12",
-    "vitest": "^4.1.7"
+    "vite": "^8.0.12"
   }
 }

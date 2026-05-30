@@ -1,18 +1,18 @@
-import { parseInsightPresentation } from '@/features/insights/parseInsightPresentation'
 import type { InsightResponse } from '@/types/insight'
 
-const MAX_KPI_HIGHLIGHTS = 3
-
-/** Plain-text script for speech synthesis (headline, bullets, KPI highlights). */
+/** Summary → key findings → recommended actions → coach insights for speech synthesis */
 export function buildNarrationScript(insight: InsightResponse): string {
-  const { headline, bullets } = parseInsightPresentation(insight)
-  const narrativeBullets = bullets.length > 0 ? bullets : insight.observations
+  const actionTitles = insight.recommendedActions.map((a) => a.title)
+  const coachParts = insight.coach
+    ? [
+        insight.coach.coachSummary,
+        ...insight.coach.coachingActions.slice(0, 2),
+        ...insight.coach.opportunities.slice(0, 1),
+      ]
+    : []
 
-  const kpiHighlights = insight.kpis.slice(0, MAX_KPI_HIGHLIGHTS).map((kpi) => {
-    const helper = kpi.helperText ? `, ${kpi.helperText}` : ''
-    return `${kpi.label}: ${kpi.value}${helper}`
-  })
-
-  const segments = [headline, ...narrativeBullets, ...kpiHighlights].filter(Boolean)
-  return segments.join('. ')
+  const parts = [insight.headline, ...insight.bullets, ...actionTitles, ...coachParts].filter(
+    Boolean,
+  )
+  return parts.join('. ')
 }

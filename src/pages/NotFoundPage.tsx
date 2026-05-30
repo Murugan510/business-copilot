@@ -1,23 +1,19 @@
-import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { PageContainer } from '@/components/layout'
+import { Button } from '@/components/ui/button'
 
 export function NotFoundPage() {
-  const { t } = useTranslation()
-
   return (
-    <PageContainer>
-      <div className="mx-auto flex max-w-md flex-col items-center gap-4 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('notFound.title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('notFound.description')}</p>
-        <Link
-          to="/"
-          className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          {t('notFound.cta')}
-        </Link>
-      </div>
+    <PageContainer className="flex flex-col items-center justify-center gap-4 py-24 text-center">
+      <p className="text-sm font-medium text-muted-foreground">404</p>
+      <h1 className="text-2xl font-semibold tracking-tight">Page not found</h1>
+      <p className="max-w-sm text-sm text-muted-foreground">
+        The page you are looking for does not exist or has moved.
+      </p>
+      <Button asChild variant="outline">
+        <Link to="/">Back to home</Link>
+      </Button>
     </PageContainer>
   )
 }

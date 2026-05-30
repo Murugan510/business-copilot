@@ -1,0 +1,25 @@
+{
+  "quarter": {
+    "id": "Q1",
+    "year": 2026,
+    "periodLabel": "Jan–Mar"
+  },
+  "q1Total": 1200000,
+  "q1Revenue": 1060473,
+  "monthly": [
+    { "month": "January", "revenue": 320000, "target": 380000 },
+    { "month": "February", "revenue": 365000, "target": 390000 },
+    { "month": "March", "revenue": 375473, "target": 430000 }
+  ],
+  "channels": [
+    { "channel": "Online", "jan": 98000, "feb": 128000, "mar": 152000, "target": 380000 },
+    { "channel": "Retail", "jan": 222000, "feb": 237000, "mar": 223473, "target": 420000 }
+  ],
+  "declineWeek": {
+    "priorWeekRevenue": 112000,
+    "declineWeekRevenue": 68000,
+    "changePercent": -39.3,
+    "region": "North",
+    "label": "Week of March 17"
+  }
+}

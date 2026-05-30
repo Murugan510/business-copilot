@@ -1,34 +1,56 @@
-import type { Product, Region, SalesDailyRecord, TargetsCatalog } from '@/types/catalog'
+import salesDaily from './fixtures/sales_daily.json'
+import regions from './fixtures/regions.json'
+import products from './fixtures/products.json'
+import targets from './fixtures/targets.json'
 
-import productsData from './fixtures/catalogs/products.json'
-import regionsData from './fixtures/catalogs/regions.json'
-import salesDailyData from './fixtures/catalogs/sales_daily.json'
-import targetsData from './fixtures/catalogs/targets.json'
-
-export interface BusinessCatalog {
-  regions: Region[]
-  products: Product[]
-  salesDaily: SalesDailyRecord[]
-  targets: TargetsCatalog
+export interface SalesRow {
+  date: string
+  revenue: number
+  units: number
+  region: string
+  channel: string
 }
 
-let cachedCatalog: BusinessCatalog | null = null
-
-export function loadCatalog(): BusinessCatalog {
-  if (cachedCatalog) {
-    return cachedCatalog
-  }
-
-  cachedCatalog = {
-    regions: regionsData as Region[],
-    products: productsData as Product[],
-    salesDaily: salesDailyData as SalesDailyRecord[],
-    targets: targetsData as TargetsCatalog,
-  }
-
-  return cachedCatalog
+export interface RegionRow {
+  id: string
+  name: string
+  q1Revenue: number
+  q1Target: number
+  growthPercent: number
+  status: string
 }
 
-export function resetCatalogCache(): void {
-  cachedCatalog = null
+export interface ProductRow {
+  id: string
+  name: string
+  category: string
+  q1Revenue: number
+  sharePercent: number
+  rank: number
+}
+
+export interface TargetsData {
+  quarter: {
+    id: string
+    year: number
+    periodLabel: string
+  }
+  q1Total: number
+  q1Revenue: number
+  monthly: Array<{ month: string; revenue: number; target: number }>
+  channels: Array<{ channel: string; jan: number; feb: number; mar: number; target: number }>
+  declineWeek: {
+    priorWeekRevenue: number
+    declineWeekRevenue: number
+    changePercent: number
+    region: string
+    label: string
+  }
+}
+
+export const catalog = {
+  salesDaily: salesDaily as SalesRow[],
+  regions: regions as RegionRow[],
+  products: products as ProductRow[],
+  targets: targets as TargetsData,
 }

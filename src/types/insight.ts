@@ -1,8 +1,9 @@
-import type { AnalyticsEntities, AnalyticsIntent, AnalyticsResult } from './analytics'
+import type { AnalyticsIntent, AnalyticsResult } from './analytics'
+import type { CoachEnhancement, CoachStatus } from './coach'
 
-export type InsightLocale = 'en' | 'ta'
+export type InsightLocale = 'en' | 'ta' | 'hi'
 
-export type InsightSource = 'mock' | 'gemini-enhanced'
+export type InsightMode = 'analytics' | 'coaching' | 'conversation'
 
 export type KpiUnit = 'currency' | 'percent' | 'count' | 'text'
 
@@ -15,16 +16,37 @@ export interface KpiCard {
   helperText?: string
 }
 
+export interface RecommendedAction {
+  title: string
+  reason: string
+  nextStep: string
+}
+
 export interface InsightResponse {
+  mode: InsightMode
   intent: AnalyticsIntent
   locale: InsightLocale
-  entities: AnalyticsEntities
+  entities: AnalyticsResult['entities']
   analytics: AnalyticsResult
-  summary: string
-  mockSummary: string
+  headline: string
+  bullets: string[]
   kpis: KpiCard[]
+  recommendedActions: RecommendedAction[]
   followUpQuestions: string[]
-  observations: string[]
-  source: InsightSource
   generatedAt: string
+  coach?: CoachEnhancement | null
+  coachStatus?: CoachStatus
+}
+
+export interface DailyBriefing {
+  revenue: string
+  growthPercent: string
+  growthRaw: number
+  targetAchievement: string
+  topRegion: string
+  attentionNeeded: string
+  headline: string
+  recommendedAction: string
+  quarterId: string
+  periodLabel: string
 }

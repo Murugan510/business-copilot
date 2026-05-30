@@ -1,175 +1,334 @@
 {
   "app": {
-    "name": "Business Copilot",
-    "tagline": "Ask questions. Get insights. No dashboards to learn."
+    "name": "Mitra",
+    "tagline": "Your AI Business Companion"
   },
   "nav": {
     "home": "Home",
-    "ask": "Ask"
+    "companion": "Companion"
   },
   "language": {
     "label": "Language",
     "en": "English",
-    "ta": "தமிழ்"
+    "ta": "Tamil",
+    "hi": "Hindi"
   },
-  "landing": {
-    "eyebrow": "Business Copilot",
-    "title": "Business Copilot",
-    "subtitle": "Ask questions. Get insights. No dashboards to learn.",
-    "body": "Your business intelligence companion. Ask in plain language and explore evidence-backed answers—no dashboard training required.",
-    "cta": "Open workspace"
+  "home": {
+    "welcomeLine1": "Welcome back.",
+    "eyebrow": "Your AI Business Companion",
+    "askCompanion": "Ask Mitra",
+    "askCompanionDesc": "Talk to Mitra—get answers, not dashboards.",
+    "tryAsking": "Try asking",
+    "companionQuestions": [
+      "How are sales this month?",
+      "What needs attention?",
+      "Show top products."
+    ]
   },
-  "ask": {
-    "title": "Ask",
-    "subtitle": "Your business intelligence companion — ask a question, get an answer, explore the evidence."
+  "attentionCenter": {
+    "title": "Attention Center",
+    "severity": {
+      "critical": "Critical",
+      "warning": "Warning",
+      "positive": "Opportunity"
+    },
+    "items": {
+      "north_missed_target": "North region missed target",
+      "electronics_declined": "Electronics sales declined",
+      "online_growing": "Online channel growing rapidly"
+    },
+    "questions": {
+      "north_missed_target": "What needs attention in North region?",
+      "electronics_declined": "Why are electronics sales declining?",
+      "online_growing": "How is the online channel performing?"
+    }
+  },
+  "coach": {
+    "title": "Mitra Coach",
+    "panelTitle": "Mitra Coach",
+    "panelDescription": "Get advice, recovery plans, and meeting prep—not just charts.",
+    "loading": "Mitra is thinking…",
+    "aiEnhanced": "AI-enhanced",
+    "possibleCauses": "Possible causes",
+    "suggestedActions": "Suggested actions",
+    "risks": "Risks",
+    "opportunities": "Opportunities",
+    "prompts": [
+      "How can I improve sales?",
+      "What should I focus on this week?",
+      "Create recovery plan for North region.",
+      "What should I ask my team?",
+      "Prepare for my sales review meeting."
+    ]
+  },
+  "conversation": {
+    "greetingBullets": [
+      "I can explain what happened in your sales data.",
+      "I can suggest what to focus on and what to do next.",
+      "Ask in plain language — English, Tamil, or Hindi."
+    ],
+    "thanksReply": "You're welcome! Let me know if you'd like to dig into sales, regions, or priorities.",
+    "helpReply": "I'm Mitra — your AI business companion.",
+    "helpBullets": [
+      "Ask about revenue, regions, products, or what needs attention.",
+      "Get coaching on risks, opportunities, and next steps.",
+      "Use voice or type in English, Tamil, or Hindi."
+    ],
+    "defaultReply": "I'm here to help you understand your business and decide what to do next.",
+    "defaultBullets": [
+      "Try asking about this month's sales or regional performance.",
+      "Or ask for advice on what to focus on this week."
+    ],
+    "thinking": "Mitra is typing…"
+  },
+  "dailyCompanion": {
+    "greeting": {
+      "morning": "Good morning, {{name}}.",
+      "afternoon": "Good afternoon, {{name}}.",
+      "evening": "Good evening, {{name}}.",
+      "night": "Hello, {{name}}."
+    },
+    "subtitle": "Here are today's priorities:",
+    "recommendedFocus": "Recommended focus today",
+    "defaultName": "there"
+  },
+  "briefing": {
+    "title": "Quarter snapshot",
+    "periodHint": "Latest quarter performance",
+    "headlineUp": "Revenue increased {{percent}}% from January to March.",
+    "headlineDown": "Revenue decreased {{percent}}% from January to March.",
+    "revenue": "Revenue",
+    "growth": "Growth",
+    "targetAchievement": "Target achievement",
+    "topRegion": "Top region",
+    "attentionNeeded": "Attention needed",
+    "recommendedAction": "Recommended action",
+    "status": {
+      "quarterTotal": "Q1 total",
+      "growing": "Growing",
+      "declining": "Declining",
+      "onTrack": "On track",
+      "belowTarget": "Below target"
+    }
+  },
+  "companion": {
+    "title": "Business Companion",
+    "subtitle": "Ask what happened, why, and what to do next.",
+    "conversation": "Conversation",
+    "conversationHint": "Ask in plain language—no filters or SQL.",
+    "insights": "Insights",
+    "insightsHint": "Evidence and recommended actions appear here.",
+    "placeholder": "Ask Mitra…",
+    "send": "Send message",
+    "typing": "Analyzing",
+    "analyzing": "Mitra is analyzing your business data…",
+    "emptyTitle": "Ask Mitra anything.",
+    "emptyDescription": "Ask what happened, why, and what to do next.",
+    "suggestedQuestions": "Suggested questions",
+    "starterQuestions": [
+      "How are sales this month?",
+      "What needs attention?",
+      "Show top products.",
+      "Show regional performance."
+    ]
+  },
+  "insight": {
+    "summary": "Summary",
+    "kpis": "Key numbers",
+    "charts": "Visual evidence",
+    "recommendedActions": "Recommended actions",
+    "followUps": "Explore further",
+    "emptyTitle": "Your insight canvas",
+    "emptyDescription": "Ask a question to see summary, KPIs, charts, and next steps.",
+    "updating": "Updating",
+    "attentionCards": "Priority signals"
   },
   "voice": {
-    "listening": "Listening...",
+    "listening": "Listening…",
     "startListening": "Start voice input",
     "stopListening": "Stop voice input",
     "listen": "Listen",
     "stop": "Stop",
-    "stopNarration": "Stop narration"
+    "unavailable": "Voice input not available in this browser"
   },
-  "chat": {
-    "title": "Conversation",
-    "subtitle": "Question → answer → evidence",
-    "workspaceTitle": "Ask your business",
-    "workspaceSubtitle": "Type, speak, or pick a question below",
-    "emptyHint": "Pick a question above or use the microphone to get started.",
-    "emptyTitle": "Ask a business question",
-    "emptyDescription": "Ask a business question to start exploring insights.",
-    "placeholder": "Ask about sales, products, regions, or channels…",
-    "send": "Send message",
-    "typing": "Analyzing"
+  "errors": {
+    "emptyQuestion": "Please enter a question.",
+    "unsupported": "I could not understand that question. Try one of the starter prompts.",
+    "processing": "Something went wrong while processing your question."
   },
-  "insight": {
-    "canvasTitle": "Insight canvas",
-    "canvasSubtitle": "Evidence from your latest question",
-    "updating": "Updating",
-    "enhancing": "Enhancing insights...",
-    "aiEnhanced": "AI Enhanced",
-    "observationsTitle": "Business observations",
-    "emptyTitle": "Your insight canvas",
-    "emptyDescription": "Ask a business question to start exploring insights. Evidence and KPIs will appear here after each answer.",
-    "metricsTitle": "Key metrics",
-    "metricsSubtitle": "Supporting numbers for this answer",
-    "chartsTitle": "Visual evidence",
-    "chartsSubtitle": "Charts that support this insight",
-    "followUpTitle": "Explore further",
-    "followUpSubtitle": "Suggested next questions",
-    "kpi": {
+  "insightCatalog": {
+    "momentumImproved": "improved",
+    "momentumSoftened": "softened",
+    "kpiLabels": {
       "total_revenue": "Total revenue",
       "target_attainment": "Target attainment",
       "jan_to_mar_change": "Jan → Mar change",
+      "top_region": "Top region",
       "top_product_revenue": "Top product revenue",
-      "electronics_share": "Electronics share (top 5)",
+      "electronics_share": "Electronics share",
       "catalog_coverage": "Top 5 share of Q1",
       "leader_revenue": "Leading region revenue",
       "leader_share": "Leading region share",
-      "leader_target_attainment": "Leader target attainment",
+      "laggard_attainment": "Lowest attainment",
       "prior_week_revenue": "Prior week revenue",
       "decline_week_revenue": "Decline week revenue",
       "week_over_week_change": "Week-over-week change",
-      "online_share": "Online share of Q1",
-      "online_jan_to_mar": "Online Jan → Mar growth",
-      "online_target_attainment": "Online target attainment",
-      "revenue": "Revenue",
-      "growth": "Growth",
-      "units": "Units",
-      "region": "Region",
-      "products": "Products",
-      "channel": "Channel"
+      "north_attainment": "North target attainment",
+      "north_growth": "North growth",
+      "online_growth": "Online channel growth",
+      "decline_impact": "Decline week drop"
     },
-    "momentum": {
-      "improved": "improved",
-      "softened": "softened"
+    "chartTitles": {
+      "sales_overview": "Monthly revenue trend",
+      "top_products": "Top products by revenue",
+      "regional_performance": "Revenue by region",
+      "revenue_decline": "Week-over-week comparison",
+      "attention_needed": "Channel momentum (Jan–Mar)"
     },
-    "decline": {
-      "fell": "fell",
-      "rose": "rose"
-    },
-    "defaults": {
-      "topProduct": "Top product",
-      "leaderRegion": "South",
-      "topChannel": "Retail"
-    },
-    "templates": {
+    "intents": {
       "sales_overview": {
-        "summary": "Q1 closed at {{totalRevenue}} with {{targetAttainment}} of plan. Momentum {{momentumLabel}} at {{janToMarChange}} from January to March."
+        "headline": "Sales are trending positively.",
+        "bullets": [
+          "Revenue reached {{totalRevenue}} with {{targetAttainment}} of plan.",
+          "North region still requires attention.",
+          "{{topRegion}} led regional performance."
+        ],
+        "kpiKeys": ["total_revenue", "target_attainment", "jan_to_mar_change"],
+        "recommendedActions": [
+          {
+            "title": "Review North recovery plan",
+            "reason": "North missed target at {{northAttainment}} attainment.",
+            "nextStep": "Schedule a pipeline review before month-end close."
+          },
+          {
+            "title": "Increase online campaign investment",
+            "reason": "Online channel grew {{onlineGrowth}} Jan → Mar.",
+            "nextStep": "Align marketing spend with digital momentum."
+          },
+          {
+            "title": "Celebrate South region performance",
+            "reason": "{{topRegion}} led Q1 regional performance.",
+            "nextStep": "Share South playbooks in the weekly standup."
+          }
+        ]
       },
       "top_products": {
-        "summary": "{{topProduct}} leads the quarter at {{topProductRevenue}}. Electronics make up {{electronicsShare}} of the top-five mix."
+        "headline": "{{topProduct}} leads Q1 at {{electronicsShare}} category share.",
+        "bullets": [
+          "Electronics remains the top category for sales managers to watch.",
+          "Top 5 products cover the majority of Q1 revenue.",
+          "Home & Living is the strongest follower category."
+        ],
+        "kpiKeys": ["top_product_revenue", "electronics_share", "catalog_coverage"],
+        "recommendedActions": [
+          {
+            "title": "Double-check Electronics inventory",
+            "reason": "{{topProduct}} leads at {{electronicsShare}} category share.",
+            "nextStep": "Confirm stock levels ahead of demand spikes."
+          },
+          {
+            "title": "Pair top products with cross-sell offers",
+            "reason": "Top 5 products cover the majority of Q1 revenue.",
+            "nextStep": "Launch bundles in underperforming regions."
+          }
+        ]
       },
       "regional_performance": {
-        "summary": "{{leaderRegion}} is the strongest region at {{leaderRevenue}} ({{leaderShare}} of Q1, {{leaderTargetAttainment}} of its target)."
+        "headline": "{{leaderRegion}} leads Q1 while {{laggardRegion}} needs support.",
+        "bullets": [
+          "South is the strongest region by revenue and attainment.",
+          "North is declining and missed its Q1 target.",
+          "Regional gaps suggest uneven pipeline health."
+        ],
+        "kpiKeys": ["leader_revenue", "leader_share", "laggard_attainment"],
+        "recommendedActions": [
+          {
+            "title": "Schedule North pipeline review",
+            "reason": "{{laggardRegion}} needs support at {{laggardAttainment}} attainment.",
+            "nextStep": "Meet with the North sales lead this week."
+          },
+          {
+            "title": "Document South playbooks",
+            "reason": "{{leaderRegion}} leads Q1 by revenue and attainment.",
+            "nextStep": "Replicate winning tactics in East and West."
+          }
+        ]
       },
       "revenue_decline": {
-        "summary": "Revenue {{declineDirection}} {{weekOverWeekChange}} in the Feb 10–16 window vs the prior week ({{priorWeekRevenue}} → {{declineWeekRevenue}})."
+        "headline": "Revenue fell {{weekChange}} in {{declineRegion}} during the decline week.",
+        "bullets": [
+          "Prior week revenue was {{priorWeekRevenue}} before the drop.",
+          "Decline week revenue landed at {{declineWeekRevenue}}.",
+          "The dip aligns with North region underperformance."
+        ],
+        "kpiKeys": ["prior_week_revenue", "decline_week_revenue", "week_over_week_change"],
+        "recommendedActions": [
+          {
+            "title": "Investigate lost deals in North",
+            "reason": "Revenue fell {{weekChange}} during the decline week.",
+            "nextStep": "Review deal pipeline for the week of March 17."
+          },
+          {
+            "title": "Confirm seasonal vs pipeline impact",
+            "reason": "Prior week was {{priorWeekRevenue}} before the drop.",
+            "nextStep": "Validate whether the dip is recurring or one-off."
+          }
+        ]
       },
-      "channel_mix": {
-        "summary": "Online reached {{onlineShare}} of Q1 and grew {{onlineGrowth}} Jan–Mar. {{topChannel}} remains the largest channel by revenue."
+      "attention_needed": {
+        "headline": "North region missed target at {{northAttainment}} attainment.",
+        "bullets": [
+          "North growth is {{northGrowth}}—the only declining region.",
+          "Online channel grew {{onlineGrowth}} Jan → Mar—keep investing.",
+          "Decline week impact remains the most urgent signal."
+        ],
+        "kpiKeys": ["north_attainment", "north_growth", "online_growth", "decline_impact"],
+        "recommendedActions": [
+          {
+            "title": "Review North region pipeline",
+            "reason": "North missed target at {{northAttainment}} attainment.",
+            "nextStep": "Prioritize recovery actions before month-end."
+          },
+          {
+            "title": "Align marketing with Online growth",
+            "reason": "Online channel grew {{onlineGrowth}} Jan → Mar.",
+            "nextStep": "Increase digital campaign investment."
+          },
+          {
+            "title": "Address decline week impact",
+            "reason": "North growth is {{northGrowth}}—the only declining region.",
+            "nextStep": "Investigate the March decline week immediately."
+          }
+        ]
       }
     },
     "followUps": {
       "sales_overview": [
-        "Show regional performance",
-        "Compare with last quarter",
-        "Show top products"
+        "Show regional performance.",
+        "What needs attention?",
+        "Show top products.",
+        "Compare with last quarter."
       ],
       "top_products": [
-        "Show regional performance",
-        "Give me a Q1 sales overview",
-        "Why did revenue decline in February?"
+        "How are sales this month?",
+        "Show regional performance.",
+        "Why did revenue drop?"
       ],
       "regional_performance": [
-        "Show channel mix",
-        "Compare with last quarter",
-        "Show top products"
+        "What needs attention?",
+        "Why did revenue drop?",
+        "Show top products."
       ],
       "revenue_decline": [
-        "Give me a Q1 sales overview",
-        "Show regional performance",
-        "Show channel mix"
+        "What needs attention?",
+        "Show regional performance.",
+        "How are sales this month?"
       ],
-      "channel_mix": [
-        "Give me a Q1 sales overview",
-        "Show regional performance",
-        "Show top products"
+      "attention_needed": [
+        "Show regional performance.",
+        "Why did revenue drop?",
+        "How are sales this month?"
       ]
     }
-  },
-  "charts": {
-    "sales_overview": "Revenue trend over the last 90 days",
-    "top_products": "Estimated revenue by top products",
-    "regional_performance": "Revenue contribution by region",
-    "revenue_decline": "Weekly revenue comparison during the decline period",
-    "revenue_declineComparison": "{{label}}: {{change}} week-over-week",
-    "channel_mix": "Revenue share by sales channel",
-    "axis": {
-      "date": "Date",
-      "revenue": "Revenue (₹)",
-      "region": "Region",
-      "period": "Period"
-    }
-  },
-  "starterQuestions": [
-    "How are sales this month?",
-    "Show top products",
-    "Show regional performance",
-    "Why did revenue drop?",
-    "Show channel mix"
-  ],
-  "errors": {
-    "emptyQuestion": "Please enter a question.",
-    "unsupported": "I could not understand that question. Try asking about sales, products, regions, channels, or revenue trends.",
-    "processing": "Something went wrong while processing your question. Please try again.",
-    "assistantErrorHint": "could not understand",
-    "processingErrorHint": "Something went wrong"
-  },
-  "notFound": {
-    "title": "Page not found",
-    "description": "The page you are looking for does not exist or has been moved.",
-    "cta": "Back to home"
   }
 }

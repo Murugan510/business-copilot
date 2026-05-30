@@ -1,2 +1,5 @@
-export { applyGeminiEnhancement, enhanceInsight, tryEnhanceInsight } from './enhanceInsight'
-export { generateGeminiJson, getGeminiApiKey, isGeminiConfigured } from './geminiClient'
+export { buildBusinessContext } from './buildBusinessContext'
+export { fetchCoachEnhancement, fetchDailyCoachFocus, isGeminiConfigured } from './coachService'
+export { fetchConversationalReply } from './conversationService'
+export { generateGeminiJson, isGeminiConfigured as isGeminiAvailable } from './geminiClient'
+export { getStaticConversationalReply } from './staticConversationFallback'

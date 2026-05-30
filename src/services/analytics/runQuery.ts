@@ -1,29 +1,24 @@
-import type { AnalyticsEntities, AnalyticsIntent, AnalyticsResult } from '@/types/analytics'
+import type { AnalyticsIntent, AnalyticsResult } from '@/types/analytics'
 
-import { queryChannelMix } from './queries/channelMix'
-import { queryRegionalPerformance } from './queries/regionalPerformance'
-import { queryRevenueDecline } from './queries/revenueDecline'
-import { querySalesOverview } from './queries/salesOverview'
-import { queryTopProducts } from './queries/topProducts'
+import {
+  queryAttentionNeeded,
+  queryRegionalPerformance,
+  queryRevenueDecline,
+  querySalesOverview,
+  queryTopProducts,
+} from './queries'
 
-export function runQuery(
-  intent: AnalyticsIntent,
-  entities: AnalyticsEntities = {},
-): AnalyticsResult {
+export function runQuery(intent: AnalyticsIntent): AnalyticsResult {
   switch (intent) {
     case 'sales_overview':
-      return querySalesOverview(entities)
+      return querySalesOverview()
     case 'top_products':
-      return queryTopProducts(entities)
+      return queryTopProducts()
     case 'regional_performance':
-      return queryRegionalPerformance(entities)
+      return queryRegionalPerformance()
     case 'revenue_decline':
-      return queryRevenueDecline(entities)
-    case 'channel_mix':
-      return queryChannelMix(entities)
-    default: {
-      const exhaustive: never = intent
-      return exhaustive
-    }
+      return queryRevenueDecline()
+    case 'attention_needed':
+      return queryAttentionNeeded()
   }
 }

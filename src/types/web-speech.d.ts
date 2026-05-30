@@ -1,5 +1,3 @@
-/** Minimal Web Speech API typings for browser voice features. */
-
 interface SpeechRecognitionResult {
   readonly isFinal: boolean
   readonly [index: number]: SpeechRecognitionAlternative
@@ -32,12 +30,9 @@ interface SpeechRecognitionInstance extends EventTarget {
   continuous: boolean
   interimResults: boolean
   lang: string
-  onaudiostart: ((this: SpeechRecognitionInstance, ev: Event) => void) | null
-  onaudioend: ((this: SpeechRecognitionInstance, ev: Event) => void) | null
   onend: ((this: SpeechRecognitionInstance, ev: Event) => void) | null
   onerror: ((this: SpeechRecognitionInstance, ev: SpeechRecognitionErrorEvent) => void) | null
   onresult: ((this: SpeechRecognitionInstance, ev: SpeechRecognitionEvent) => void) | null
-  onstart: ((this: SpeechRecognitionInstance, ev: Event) => void) | null
   abort(): void
   start(): void
   stop(): void

@@ -1,92 +1,57 @@
-const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta'
-const DEFAULT_MODEL = 'gemini-flash-latest'
-const REQUEST_TIMEOUT_MS = 20_000
-
-export function getGeminiApiKey(): string | undefined {
-  const key = import.meta.env.VITE_GEMINI_API_KEY
-  if (typeof key !== 'string') {
-    return undefined
-  }
-  const trimmed = key.trim()
-  return trimmed.length > 0 ? trimmed : undefined
-}
+const DEFAULT_MODEL = 'gemini-2.0-flash'
 
 export function isGeminiConfigured(): boolean {
-  return Boolean(getGeminiApiKey())
+  return Boolean(import.meta.env.VITE_GEMINI_API_KEY?.trim())
 }
 
-interface GeminiGenerateRequest {
-  contents: Array<{ role: string; parts: Array<{ text: string }> }>
-  generationConfig: {
-    temperature: number
-    responseMimeType: string
-  }
+export function getGeminiModel(): string {
+  return import.meta.env.VITE_GEMINI_MODEL?.trim() || DEFAULT_MODEL
 }
 
-interface GeminiGenerateResponse {
+interface GeminiResponse {
   candidates?: Array<{
-    content?: {
-      parts?: Array<{ text?: string }>
-    }
+    content?: { parts?: Array<{ text?: string }> }
   }>
 }
 
-export async function generateGeminiJson<T>(
-  prompt: string,
-  options?: { model?: string; signal?: AbortSignal },
-): Promise<T> {
-  const apiKey = getGeminiApiKey()
-  if (!apiKey) {
-    throw new Error('Gemini API key is not configured')
+export async function generateGeminiJson<T>(prompt: string): Promise<T | null> {
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY?.trim()
+  if (!apiKey) return null
+
+  const model = getGeminiModel()
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 1024,
+        responseMimeType: 'application/json',
+      },
+    }),
+  })
+
+  if (!response.ok) {
+    console.warn('[Mitra Coach] Gemini request failed:', response.status, await response.text())
+    return null
   }
 
-  const model = options?.model ?? DEFAULT_MODEL
-  const url = `${GEMINI_API_BASE}/models/${model}:generateContent`
-
-  const body: GeminiGenerateRequest = {
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.4,
-      responseMimeType: 'application/json',
-    },
-  }
-
-  const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+  const data = (await response.json()) as GeminiResponse
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim()
+  if (!text) return null
 
   try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-goog-api-key': apiKey,
-      },
-      body: JSON.stringify(body),
-      signal: options?.signal ?? controller.signal,
-    })
-
-    if (!response.ok) {
-      const errorText = await response.text()
-      throw new Error(`Gemini API error ${response.status}: ${errorText.slice(0, 200)}`)
+    return JSON.parse(text) as T
+  } catch {
+    const jsonMatch = text.match(/\{[\s\S]*\}/)
+    if (!jsonMatch) return null
+    try {
+      return JSON.parse(jsonMatch[0]) as T
+    } catch {
+      return null
     }
-
-    const data = (await response.json()) as GeminiGenerateResponse
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text
-
-    if (!text) {
-      throw new Error('Gemini returned an empty response')
-    }
-
-    return parseJsonResponse<T>(text)
-  } finally {
-    clearTimeout(timeoutId)
   }
-}
-
-function parseJsonResponse<T>(text: string): T {
-  const trimmed = text.trim()
-  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i)
-  const jsonText = fenced?.[1]?.trim() ?? trimmed
-
-  return JSON.parse(jsonText) as T
 }

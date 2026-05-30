@@ -1,130 +1,92 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { getRecognitionLanguage } from '@/services/voice/speechLocales'
 import {
-  getRecognitionLanguage,
   getSpeechRecognitionConstructor,
   isSpeechRecognitionSupported,
-} from '@/services/voice'
+} from '@/services/voice/speechSupport'
 import type { Locale } from '@/types/app'
 
-interface UseSpeechRecognitionOptions {
+interface Options {
   locale: Locale
   onTranscript: (text: string, isFinal: boolean) => void
-  onListeningChange?: (isListening: boolean) => void
-  /** Fires when recognition session ends (mic stops). */
-  onRecognitionComplete?: (finalText: string) => void
+  onListeningChange?: (listening: boolean) => void
+  onComplete?: (finalText: string) => void
 }
 
 export function useSpeechRecognition({
   locale,
   onTranscript,
   onListeningChange,
-  onRecognitionComplete,
-}: UseSpeechRecognitionOptions) {
+  onComplete,
+}: Options) {
   const [isListening, setIsListening] = useState(false)
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null)
-  const latestTranscriptRef = useRef('')
-  const supported = isSpeechRecognitionSupported()
-
-  const onRecognitionCompleteRef = useRef(onRecognitionComplete)
-  onRecognitionCompleteRef.current = onRecognitionComplete
+  const latestRef = useRef('')
+  const onCompleteRef = useRef(onComplete)
+  useEffect(() => {
+    onCompleteRef.current = onComplete
+  }, [onComplete])
 
   const setListening = useCallback(
-    (value: boolean) => {
-      setIsListening(value)
-      onListeningChange?.(value)
+    (v: boolean) => {
+      setIsListening(v)
+      onListeningChange?.(v)
     },
     [onListeningChange],
   )
 
-  const stopListening = useCallback(() => {
+  const stop = useCallback(() => {
     recognitionRef.current?.stop()
     recognitionRef.current = null
     setListening(false)
   }, [setListening])
 
-  const startListening = useCallback(() => {
-    if (!supported || isListening) {
-      return
+  const start = useCallback(() => {
+    if (!isSpeechRecognitionSupported() || isListening) return
+    const Ctor = getSpeechRecognitionConstructor()
+    if (!Ctor) return
+
+    latestRef.current = ''
+    const rec = new Ctor()
+    rec.lang = getRecognitionLanguage(locale)
+    rec.continuous = false
+    rec.interimResults = true
+    rec.onresult = (e: SpeechRecognitionEvent) => {
+      let t = ''
+      for (let i = e.resultIndex; i < e.results.length; i++)
+        t += e.results[i]?.[0]?.transcript ?? ''
+      const trimmed = t.trim()
+      if (!trimmed) return
+      if (e.results[e.results.length - 1]?.isFinal) latestRef.current = trimmed
+      onTranscript(trimmed, e.results[e.results.length - 1]?.isFinal ?? false)
     }
-
-    const SpeechRecognitionCtor = getSpeechRecognitionConstructor()
-    if (!SpeechRecognitionCtor) {
-      return
-    }
-
-    latestTranscriptRef.current = ''
-
-    const recognition = new SpeechRecognitionCtor()
-    recognition.lang = getRecognitionLanguage(locale)
-    recognition.continuous = false
-    recognition.interimResults = true
-
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      let transcript = ''
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        transcript += event.results[index]?.[0]?.transcript ?? ''
-      }
-      const trimmed = transcript.trim()
-      if (!trimmed) {
-        return
-      }
-      const isFinal = event.results[event.results.length - 1]?.isFinal ?? false
-      if (isFinal) {
-        latestTranscriptRef.current = trimmed
-      }
-      onTranscript(trimmed, isFinal)
-    }
-
-    recognition.onerror = () => {
-      stopListening()
-    }
-
-    recognition.onend = () => {
+    rec.onerror = () => stop()
+    rec.onend = () => {
       recognitionRef.current = null
       setListening(false)
-      const finalText = latestTranscriptRef.current.trim()
-      if (finalText) {
-        onRecognitionCompleteRef.current?.(finalText)
-      }
+      const final = latestRef.current.trim()
+      if (final) onCompleteRef.current?.(final)
     }
-
     try {
-      recognition.start()
-      recognitionRef.current = recognition
+      rec.start()
+      recognitionRef.current = rec
       setListening(true)
     } catch {
-      recognitionRef.current = null
       setListening(false)
     }
-  }, [isListening, locale, onTranscript, setListening, stopListening, supported])
+  }, [isListening, locale, onTranscript, setListening, stop])
 
-  const toggleListening = useCallback(() => {
-    if (isListening) {
-      stopListening()
-      return
-    }
-    startListening()
-  }, [isListening, startListening, stopListening])
-
+  useEffect(() => () => recognitionRef.current?.abort(), [])
   useEffect(() => {
-    return () => {
-      recognitionRef.current?.abort()
-      recognitionRef.current = null
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isListening) {
-      recognitionRef.current?.stop()
-    }
-  }, [locale])
+    if (isListening) recognitionRef.current?.stop()
+  }, [locale, isListening])
 
   return {
-    supported,
     isListening,
-    startListening,
-    stopListening,
-    toggleListening,
+    start,
+    stop,
+    toggle: () => (isListening ? stop() : start()),
+    supported: isSpeechRecognitionSupported(),
   }
 }

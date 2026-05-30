@@ -1,40 +1,38 @@
+import { Activity } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router-dom'
 
 import { LanguageSelector } from '@/features/i18n/LanguageSelector'
 import { cn } from '@/utils/cn'
 
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+    isActive
+      ? 'bg-primary/10 text-primary'
+      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+  )
+
 export function AppHeader() {
   const { t } = useTranslation()
-  const { pathname } = useLocation()
-
-  const navItems = [
-    { to: '/', label: t('nav.home') },
-    { to: '/ask', label: t('nav.ask') },
-  ] as const
 
   return (
-    <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" className="text-sm font-semibold tracking-tight text-foreground">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-tight">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Activity className="size-4" aria-hidden />
+          </span>
           {t('app.name')}
-        </Link>
-        <div className="flex items-center gap-3">
-          <nav className="flex items-center gap-1">
-            {navItems.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                className={cn(
-                  'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                  pathname === to
-                    ? 'bg-secondary text-secondary-foreground'
-                    : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
-                )}
-              >
-                {label}
-              </Link>
-            ))}
+        </NavLink>
+        <div className="flex items-center gap-2">
+          <nav className="flex items-center gap-1" aria-label="Main">
+            <NavLink to="/" end className={linkClass}>
+              {t('nav.home')}
+            </NavLink>
+            <NavLink to="/companion" className={linkClass}>
+              {t('nav.companion')}
+            </NavLink>
           </nav>
           <LanguageSelector />
         </div>

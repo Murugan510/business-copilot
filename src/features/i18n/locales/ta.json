@@ -1,175 +1,334 @@
 {
   "app": {
-    "name": "Business Copilot",
-    "tagline": "கேள்விகள் கேளுங்கள். நுண்ணறிவுகள் பெறுங்கள். டாஷ்போர்டு கற்றுக்கொள்ள வேண்டாம்."
+    "name": "Mitra",
+    "tagline": "உங்கள் AI வணிக துணை"
   },
   "nav": {
     "home": "முகப்பு",
-    "ask": "கேள்"
+    "companion": "துணை"
   },
   "language": {
     "label": "மொழி",
     "en": "English",
-    "ta": "தமிழ்"
+    "ta": "Tamil",
+    "hi": "Hindi"
   },
-  "landing": {
-    "eyebrow": "Business Copilot",
-    "title": "Business Copilot",
-    "subtitle": "கேள்விகள் கேளுங்கள். நுண்ணறிவுகள் பெறுங்கள். டாஷ்போர்டு கற்றுக்கொள்ள வேண்டாம்.",
-    "body": "உங்கள் வணிக நுண்ணறிவு துணை. எளிய மொழியில் கேளுங்கள்; ஆதாரத்துடன் கூடிய பதில்களை ஆராயுங்கள்.",
-    "cta": "பணியிடத்தைத் திற"
+  "home": {
+    "welcomeLine1": "வரவேற்கிறோம்.",
+    "eyebrow": "உங்கள் AI வணிக துணை",
+    "askCompanion": "Mitra-வைக் கேளுங்கள்",
+    "askCompanionDesc": "Mitra-வுடன் பேசுங்கள்—டாஷ்போர்டு அல்ல, பதில்கள்.",
+    "tryAsking": "இப்படி கேட்டுப் பாருங்கள்",
+    "companionQuestions": [
+      "இந்த மாத விற்பனை எப்படி?",
+      "எதற்கு கவனம் தேவை?",
+      "முதன்மை பொருட்களைக் காட்டு."
+    ]
   },
-  "ask": {
-    "title": "கேள்",
-    "subtitle": "கேள்வி → பதில் → ஆதாரம் — உங்கள் வணிக நுண்ணறிவு துணை."
+  "attentionCenter": {
+    "title": "கவன மையம்",
+    "severity": {
+      "critical": "அவசரம்",
+      "warning": "எச்சரிக்கை",
+      "positive": "வாய்ப்பு"
+    },
+    "items": {
+      "north_missed_target": "வடக்கு பிராந்தியம் இலக்கை தவறவிட்டது",
+      "electronics_declined": "எலெக்ட்ரானிக்ஸ் விற்பனை குறைந்தது",
+      "online_growing": "ஆன்லைன் சேனல் வேகமாக வளர்கிறது"
+    },
+    "questions": {
+      "north_missed_target": "வடக்கு பிராந்தியத்தில் எதற்கு கவனம் தேவை?",
+      "electronics_declined": "எலெக்ட்ரானிக்ஸ் விற்பனை ஏன் குறைகிறது?",
+      "online_growing": "ஆன்லைன் சேனல் செயல்திறன் எப்படி?"
+    }
+  },
+  "coach": {
+    "title": "Mitra Coach",
+    "panelTitle": "Mitra Coach",
+    "panelDescription": "ஆலோசனை, recovery plans மற்றும் meeting prep—charts மட்டும் அல்ல.",
+    "loading": "Mitra யோசிக்கிறது…",
+    "aiEnhanced": "AI-enhanced",
+    "possibleCauses": "சாத்தியமான காரணங்கள்",
+    "suggestedActions": "பரிந்துரைக்கப்பட்ட நடவடிக்கைகள்",
+    "risks": "அபாயங்கள்",
+    "opportunities": "வாய்ப்புகள்",
+    "prompts": [
+      "விற்பனையை எப்படி மேம்படுத்துவது?",
+      "இந்த வாரம் எதில் கவனம் செலுத்த வேண்டும்?",
+      "வடக்குக்கு recovery plan உருவாக்கு.",
+      "என் குழுவிடம் என்ன கேட்க வேண்டும்?",
+      "sales review meeting-க்கு தயாரா?"
+    ]
+  },
+  "conversation": {
+    "greetingBullets": [
+      "உங்கள் விற்பனை தரவில் என்ன நடந்தது என்பதை விளக்க முடியும்.",
+      "எதில் கவனம் செலுத்த வேண்டும், அடுத்து என்ன செய்ய வேண்டும் என்று பரிந்துரைக்க முடியும்.",
+      "English, Tamil அல்லது Hindi-ல் கேளுங்கள்."
+    ],
+    "thanksReply": "வரவேற்கிறோம்! விற்பனை, பிராந்தியம் அல்லது முன்னுரிமைகள் பற்றி கேட்கலாம்.",
+    "helpReply": "நான் Mitra — உங்கள் AI வணிக துணை.",
+    "helpBullets": [
+      "வருவாய், பிராந்தியம், பொருட்கள் அல்லது கவனம் பற்றி கேளுங்கள்.",
+      "அபாயங்கள், வாய்ப்புகள் மற்றும் அடுத்த கட்டம் பற்றி coaching பெறுங்கள்.",
+      "குரல் அல்லது தட்டச்சு — English, Tamil, Hindi."
+    ],
+    "defaultReply": "உங்கள் வணிகத்தைப் புரிந்துகொள்ளவும், அடுத்து என்ன செய்ய வேண்டும் என்று தீர்மானிக்க உதவ இங்கே இருக்கிறேன்.",
+    "defaultBullets": [
+      "இந்த மாத விற்பனை அல்லது பிராந்திய செயல்திறன் பற்றி கேளுங்கள்.",
+      "அல்லது இந்த வாரம் எதில் கவனம் செலுத்த வேண்டும் என்று கேளுங்கள்."
+    ],
+    "thinking": "Mitra typing…"
+  },
+  "dailyCompanion": {
+    "greeting": {
+      "morning": "காலை வணக்கம், {{name}}.",
+      "afternoon": "மதிய வணக்கம், {{name}}.",
+      "evening": "மாலை வணக்கம், {{name}}.",
+      "night": "வணக்கம், {{name}}."
+    },
+    "subtitle": "இன்றைய முன்னுரிமைகள்:",
+    "recommendedFocus": "இன்று பரிந்துரைக்கப்பட்ட கவனம்",
+    "defaultName": "நண்பரே"
+  },
+  "briefing": {
+    "title": "காலாண்டு சுருக்கம்",
+    "periodHint": "சமீபத்திய காலாண்டு செயல்திறன்",
+    "headlineUp": "ஜனவரி முதல் மார்ச் வரை வருவாய் {{percent}}% அதிகரித்தது.",
+    "headlineDown": "ஜனவரி முதல் மார்ச் வரை வருவாய் {{percent}}% குறைந்தது.",
+    "revenue": "வருவாய்",
+    "growth": "வளர்ச்சி",
+    "targetAchievement": "இலக்கு சாதனை",
+    "topRegion": "முதன்மை பிராந்தியம்",
+    "attentionNeeded": "கவனம் தேவை",
+    "recommendedAction": "பரிந்துரைக்கப்பட்ட நடவடிக்கை",
+    "status": {
+      "quarterTotal": "Q1 மொத்தம்",
+      "growing": "வளர்ச்சி",
+      "declining": "சரிவு",
+      "onTrack": "பாதையில்",
+      "belowTarget": "இலக்குக்குக் கீழே"
+    }
+  },
+  "companion": {
+    "title": "வணிக துணை",
+    "subtitle": "என்ன நடந்தது, ஏன், அடுத்து என்ன செய்ய வேண்டும் என்று கேளுங்கள்.",
+    "conversation": "உரையாடல்",
+    "conversationHint": "எளிய மொழியில் கேளுங்கள்—வடிகட்டிகள் அல்லது SQL இல்லை.",
+    "insights": "நுண்ணறிவுகள்",
+    "insightsHint": "ஆதாரமும் பரிந்துரைகளும் இங்கே தோன்றும்.",
+    "placeholder": "Mitra-ஐ கேளுங்கள்…",
+    "send": "செய்தி அனுப்பு",
+    "typing": "பகுப்பாய்வு",
+    "analyzing": "Mitra உங்கள் வணிக தரவை பகுப்பாய்வு செய்கிறது…",
+    "emptyTitle": "Mitra-வை எதையும் கேளுங்கள்.",
+    "emptyDescription": "என்ன நடந்தது, ஏன், அடுத்து என்ன செய்ய வேண்டும்—கேளுங்கள்.",
+    "suggestedQuestions": "பரிந்துரைக்கப்பட்ட கேள்விகள்",
+    "starterQuestions": [
+      "இந்த மாத விற்பனை எப்படி?",
+      "எதற்கு கவனம் தேவை?",
+      "முதன்மை பொருட்களைக் காட்டு.",
+      "பிராந்திய செயல்திறனைக் காட்டு."
+    ]
+  },
+  "insight": {
+    "summary": "சுருக்கம்",
+    "kpis": "முக்கிய எண்கள்",
+    "charts": "காட்சி ஆதாரம்",
+    "recommendedActions": "பரிந்துரைக்கப்பட்ட நடவடிக்கைகள்",
+    "followUps": "மேலும் ஆராயுங்கள்",
+    "emptyTitle": "நுண்ணறிவு பலகை",
+    "emptyDescription": "சுருக்கம், KPI, விளக்கப்படங்கள் பெற கேள்வி கேளுங்கள்.",
+    "updating": "புதுப்பித்தல்",
+    "attentionCards": "முன்னுரிமை சignals"
   },
   "voice": {
-    "listening": "கேட்கிறது...",
+    "listening": "கேட்கிறது…",
     "startListening": "குரல் உள்ளீட்டைத் தொடங்கு",
     "stopListening": "குரல் உள்ளீட்டை நிறுத்து",
     "listen": "கேள்",
     "stop": "நிறுத்து",
-    "stopNarration": "வாசிப்பை நிறுத்து"
+    "unavailable": "இந்த உலாவியில் குரல் உள்ளீடு கிடைக்கவில்லை"
   },
-  "chat": {
-    "title": "உரையாடல்",
-    "subtitle": "கேள்வி → பதில் → ஆதாரம்",
-    "workspaceTitle": "உங்கள் வணிகத்தைக் கேளுங்கள்",
-    "workspaceSubtitle": "தட்டச்சு, பேசு, அல்லது கீழே ஒரு கேள்வியைத் தேர்ந்தெடுக்கவும்",
-    "emptyHint": "மேலே ஒரு கேள்வியைத் தேர்ந்தெடுக்கவும் அல்லது தொடங்க மைக்ரோஃபோனைப் பயன்படுத்தவும்.",
-    "emptyTitle": "வணிக கேள்வியைக் கேளுங்கள்",
-    "emptyDescription": "வணிக தகவல்களை அறிய ஒரு கேள்வியை கேளுங்கள்.",
-    "placeholder": "விற்பனை, பொருட்கள், பிராந்தியம் அல்லது சேனல் பற்றி கேளுங்கள்…",
-    "send": "செய்தி அனுப்பு",
-    "typing": "பகுப்பாய்வு"
+  "errors": {
+    "emptyQuestion": "தயவுசெய்து ஒரு கேள்வியை உள்ளிடவும்.",
+    "unsupported": "அந்த கேள்வியைப் புரிந்துகொள்ளவில்லை. தொடக்க கேள்விகளை முயற்சிக்கவும்.",
+    "processing": "உங்கள் கேள்வை செயலாக்கும்போது பிழை ஏற்பட்டது."
   },
-  "insight": {
-    "canvasTitle": "நுண்ணறிவு பலகை",
-    "canvasSubtitle": "உங்கள் சமீபத்திய கேள்வியின் ஆதாரம்",
-    "updating": "புதுப்பித்தல்",
-    "enhancing": "நுண்ணறிவுகளை மேம்படுத்துகிறது...",
-    "aiEnhanced": "AI மேம்படுத்தப்பட்டது",
-    "observationsTitle": "வணிக கவனிப்புகள்",
-    "emptyTitle": "உங்கள் நுண்ணறிவு பலகை",
-    "emptyDescription": "வணிக தகவல்களை அறிய ஒரு கேள்வியை கேளுங்கள். பதிலுக்குப் பிறகு ஆதாரங்களும் KPIகளும் இங்கே தோன்றும்.",
-    "metricsTitle": "முக்கிய அளவீடுகள்",
-    "metricsSubtitle": "இந்த பதிலுக்கான ஆதரவு எண்கள்",
-    "chartsTitle": "காட்சி ஆதாரம்",
-    "chartsSubtitle": "இந்த நுண்ணறிவை ஆதரிக்கும் வரைபடங்கள்",
-    "followUpTitle": "மேலும் ஆராயுங்கள்",
-    "followUpSubtitle": "அடுத்த கேள்வி பரிந்துரைகள்",
-    "kpi": {
+  "insightCatalog": {
+    "momentumImproved": "மேம்பட்டது",
+    "momentumSoftened": "மெதுவாக்கப்பட்டது",
+    "kpiLabels": {
       "total_revenue": "மொத்த வருவாய்",
-      "target_attainment": "இலக்கு அடைவு",
+      "target_attainment": "இலக்கு சாதனை",
       "jan_to_mar_change": "ஜன → மார் மாற்றம்",
+      "top_region": "முதன்மை பிராந்தியம்",
       "top_product_revenue": "முதன்மை பொருள் வருவாய்",
-      "electronics_share": "எலக்ட்ரானிக்ஸ் பங்கு (டாப் 5)",
-      "catalog_coverage": "டாப் 5 Q1 பங்கு",
-      "leader_revenue": "முன்னணி பிராந்திய வருவாய்",
-      "leader_share": "முன்னணி பிராந்திய பங்கு",
-      "leader_target_attainment": "முன்னணி இலக்கு அடைவு",
+      "electronics_share": "எலெக்ட்ரானics பங்கு",
+      "catalog_coverage": "முதல் 5 Q1 பங்கு",
+      "leader_revenue": "Leading region revenue",
+      "leader_share": "Leading region share",
+      "laggard_attainment": "குறைந்த சாதனை",
       "prior_week_revenue": "முந்தைய வார வருவாய்",
       "decline_week_revenue": "வீழ்ச்சி வார வருவாய்",
       "week_over_week_change": "வாரம்-க்கு-வாரம் மாற்றம்",
-      "online_share": "ஆன்லைன் Q1 பங்கு",
-      "online_jan_to_mar": "ஆன்லைன் ஜன → மார் வளர்ச்சி",
-      "online_target_attainment": "ஆன்லைன் இலக்கு அடைவு",
-      "revenue": "வருவாய்",
-      "growth": "வளர்ச்சி",
-      "units": "அலகுகள்",
-      "region": "பிராந்தியம்",
-      "products": "பொருட்கள்",
-      "channel": "சேனல்"
+      "north_attainment": "வடக்கு இலக்கு சாதனை",
+      "north_growth": "வடக்கு வளர்ச்சி",
+      "online_growth": "ஆன்லைன் வளர்ச்சி",
+      "decline_impact": "வீழ்ச்சி வார தாக்கம்"
     },
-    "momentum": {
-      "improved": "மேம்பட்டது",
-      "softened": "மெதுவாக இருந்தது"
+    "chartTitles": {
+      "sales_overview": "மாதாந்திர வருவாய் போக்கு",
+      "top_products": "வருவாய் அடிப்படையில் முதன்மை பொருட்கள்",
+      "regional_performance": "பிராந்திய வருவாய்",
+      "revenue_decline": "வார ஒப்பீடு",
+      "attention_needed": "சேனல் வளர்ச்சி (ஜன–மார்)"
     },
-    "decline": {
-      "fell": "குறைந்தது",
-      "rose": "உயர்ந்தது"
-    },
-    "defaults": {
-      "topProduct": "முதன்மை பொருள்",
-      "leaderRegion": "தெற்கு",
-      "topChannel": "சில்லறை"
-    },
-    "templates": {
+    "intents": {
       "sales_overview": {
-        "summary": "இந்த மாதம் வருவாய் {{janToMarChange}} மாற்றத்துடன் Q1 {{totalRevenue}} ஆக முடிந்தது; இலக்கின் {{targetAttainment}}. நிலை {{momentumLabel}}."
+        "headline": "இந்த மாத விற்பனை நேர்மறையாக உள்ளது.",
+        "bullets": [
+          "வருவாய் {{totalRevenue}} ஐ எட்டியுள்ளது ({{targetAttainment}} இலக்கு).",
+          "வடக்கு பகுதி இன்னும் கவனம் தேவைப்படுகிறது.",
+          "{{topRegion}} பிராந்திய செயல்திறனில் முன்னிலை."
+        ],
+        "kpiKeys": ["total_revenue", "target_attainment", "jan_to_mar_change"],
+        "recommendedActions": [
+          {
+            "title": "வடக்கு மீட்பு திட்டத்தை மதிப்பாய்வு செய்",
+            "reason": "வடக்கு {{northAttainment}} சாதனையில் இலக்கை தவறவிட்டது.",
+            "nextStep": "மாத முடிவுக்கு முன் pipeline review திட்டமிடுங்கள்."
+          },
+          {
+            "title": "ஆன்லைன் campaign முதலீட்டை அதிகரி",
+            "reason": "ஆன்லைன் சேனல் ஜன–மார் {{onlineGrowth}} வளர்ச்சி.",
+            "nextStep": "digital momentum-க்கு marketing செலவை ஒத்திசை."
+          },
+          {
+            "title": "தெற்கு பிராந்திய செயல்திறனை கொண்டாடு",
+            "reason": "{{topRegion}} Q1 பிராந்திய செயல்திறனில் முன்னிலை.",
+            "nextStep": "வார standup-ல் South playbook-ஐ பகிருங்கள்."
+          }
+        ]
       },
       "top_products": {
-        "summary": "{{topProduct}} காலாண்டின் முன்னணி ({{topProductRevenue}}). டாப் ஐந்தில் எலக்ட்ரானிக்ஸ் {{electronicsShare}} பங்கு."
+        "headline": "{{topProduct}} Q1-ல் {{electronicsShare}} பங்குடன் முன்னிலை.",
+        "bullets": [
+          "எலெக்ட்ரானics முதன்மை வகை.",
+          "முதல் 5 பொருட்கள் Q1 வருவாயின் பெரும்பகுதி.",
+          "Home & Living அடுத்த வலுவான வகை."
+        ],
+        "kpiKeys": ["top_product_revenue", "electronics_share", "catalog_coverage"],
+        "recommendedActions": [
+          {
+            "title": "எலெக்ட்ரானிக்ஸ் சரக்கு தயாரிப்பை சரிபார்",
+            "reason": "{{topProduct}} {{electronicsShare}} பங்குடன் முன்னிலை.",
+            "nextStep": "demand spike-க்கு முன் stock levels உறுதிசெய்."
+          },
+          {
+            "title": "cross-sell சலுகைகளை இணை",
+            "reason": "முதல் 5 பொருட்கள் Q1 வருவாயின் பெரும்பகுதி.",
+            "nextStep": "வலுவற்ற பிராந்தியங்களில் bundles தொடங்கு."
+          }
+        ]
       },
       "regional_performance": {
-        "summary": "{{leaderRegion}} வலுவான பிராந்தியம் — {{leaderRevenue}} (Q1 இன் {{leaderShare}}, இலக்கின் {{leaderTargetAttainment}})."
+        "headline": "{{leaderRegion}} Q1-ல் முன்னிலை; {{laggardRegion}} ஆதரவு தேவை.",
+        "bullets": [
+          "தெற்கு வருவாயிலும் சாதனையிலும் வலுவானது.",
+          "வடக்கு வீழ்ச்சியடைந்து Q1 இலக்கை தவறவிட்டது.",
+          "பிராந்திய இடைவெளிகள் pipeline சமநிலையற்றதைக் காட்டுகின்றன."
+        ],
+        "kpiKeys": ["leader_revenue", "leader_share", "laggard_attainment"],
+        "recommendedActions": [
+          {
+            "title": "வடக்கு pipeline review திட்டமிடு",
+            "reason": "{{laggardRegion}} {{laggardAttainment}} சாதனையில் ஆதரவு தேவை.",
+            "nextStep": "இந்த வாரம் North sales lead-உடன் சந்திக்கவும்."
+          },
+          {
+            "title": "தெற்கு playbook-ஐ documented செய்",
+            "reason": "{{leaderRegion}} Q1-ல் வருவாயிலும் சாதனையிலும் முன்னிலை.",
+            "nextStep": "East மற்றும் West-ல் வெற்றி tactices-ஐ replicate செய்."
+          }
+        ]
       },
       "revenue_decline": {
-        "summary": "பிப்ரவரி 10–16 வாரத்தில் வருவாய் {{declineDirection}} {{weekOverWeekChange}} ({{priorWeekRevenue}} → {{declineWeekRevenue}})."
+        "headline": "வீழ்ச்சி வாரத்தில் {{declineRegion}}-ல் வருவாய் {{weekChange}} குறைந்தது.",
+        "bullets": [
+          "முந்தைய வார வருவாய் {{priorWeekRevenue}}.",
+          "வீழ்ச்சி வார வருவாய் {{declineWeekRevenue}}.",
+          "வீழ்ச்சி வடக்கு underperformance உடன் தொடர்புடையது."
+        ],
+        "kpiKeys": ["prior_week_revenue", "decline_week_revenue", "week_over_week_change"],
+        "recommendedActions": [
+          {
+            "title": "வடக்கில் இழந்த deals ஆராய்",
+            "reason": "வீழ்ச்சி வாரத்தில் வருவாய் {{weekChange}} குறைந்தது.",
+            "nextStep": "March 17 வார pipeline-ஐ review செய்."
+          },
+          {
+            "title": "seasonal vs pipeline impact உறுதிசெய்",
+            "reason": "வீழ்ச்சிக்கு முன் வார வருவாய் {{priorWeekRevenue}}.",
+            "nextStep": "வீழ்ச்சி recurring அல்லது one-off என்பதை validate செய்."
+          }
+        ]
       },
-      "channel_mix": {
-        "summary": "ஆன்லைன் Q1 இன் {{onlineShare}}; ஜன–மார் {{onlineGrowth}} வளர்ச்சி. {{topChannel}} அதிக வருவாயில் முன்னிலும்."
+      "attention_needed": {
+        "headline": "வடக்கு {{northAttainment}} சாதனையில் இலக்கை தவறவிட்டது.",
+        "bullets": [
+          "வடக்கு வளர்ச்சி {{northGrowth}} — ஒரே வீழ்ச்சி பிராந்தியம்.",
+          "ஆன்லைன் {{onlineGrowth}} வளர்ச்சி — முதலீடு தொடருங்கள்.",
+          "வீழ்ச்சி வார தாக்கம் அவசர சignal."
+        ],
+        "kpiKeys": ["north_attainment", "north_growth", "online_growth", "decline_impact"],
+        "recommendedActions": [
+          {
+            "title": "வடக்கு pipeline-ஐ review செய்",
+            "reason": "வடக்கு {{northAttainment}} சாதனையில் இலக்கை தவறவிட்டது.",
+            "nextStep": "மாத முடிவுக்கு முன் recovery actions-க்கு priority கொடு."
+          },
+          {
+            "title": "ஆன்லைன் வளர்ச்சியுடன் marketing ஒத்திசை",
+            "reason": "ஆன்லைன் ஜன–மார் {{onlineGrowth}} வளர்ச்சி.",
+            "nextStep": "digital campaign முதலீட்டை அதிகரி."
+          },
+          {
+            "title": "வீழ்ச்சி வார தாக்கத்தை address செய்",
+            "reason": "வடக்கு வளர்ச்சி {{northGrowth}} — ஒரே வீழ்ச்சி பிராந்தியம்.",
+            "nextStep": "March வீழ்ச்சி வாரத்தை உடனடியாக ஆராய்."
+          }
+        ]
       }
     },
     "followUps": {
       "sales_overview": [
-        "பிராந்திய செயல்திறனை காட்டு",
-        "கடந்த காலாண்டுடன் ஒப்பிடு",
-        "சிறந்த தயாரிப்புகளை காட்டு"
+        "பிராந்திய செயல்திறனைக் காட்டு.",
+        "எதற்கு கவனம் தேவை?",
+        "முதன்மை பொருட்களைக் காட்டு.",
+        "கடந்த காலாண்டுடன் ஒப்பிடு."
       ],
       "top_products": [
-        "பிராந்திய செயல்திறனை காட்டு",
-        "Q1 விற்பனை சுருக்கம் தருங்கள்",
-        "வருவாய் வீழ்ச்சியைக் காட்டு"
+        "இந்த மாத விற்பனை எப்படி?",
+        "பிராந்திய செயல்திறனைக் காட்டு.",
+        "வருவாய் ஏன் குறைந்தது?"
       ],
       "regional_performance": [
-        "சேனல் கலவையைக் காட்டு",
-        "கடந்த காலாண்டுடன் ஒப்பிடு",
-        "சிறந்த தயாரிப்புகளை காட்டு"
+        "எதற்கு கவனம் தேவை?",
+        "வருவாய் ஏன் குறைந்தது?",
+        "முதன்மை பொருட்களைக் காட்டு."
       ],
       "revenue_decline": [
-        "Q1 விற்பனை சுருக்கம் தருங்கள்",
-        "பிராந்திய செயல்திறனை காட்டு",
-        "சேனல் கலவையைக் காட்டு"
+        "எதற்கு கவனம் தேவை?",
+        "பிராந்திய செயல்திறனைக் காட்டு.",
+        "இந்த மாத விற்பனை எப்படி?"
       ],
-      "channel_mix": [
-        "Q1 விற்பனை சுருக்கம் தருங்கள்",
-        "பிராந்திய செயல்திறனை காட்டு",
-        "சிறந்த தயாரிப்புகளை காட்டு"
+      "attention_needed": [
+        "பிராந்திய செயல்திறனைக் காட்டு.",
+        "வருவாய் ஏன் குறைந்தது?",
+        "இந்த மாத விற்பனை எப்படி?"
       ]
     }
-  },
-  "charts": {
-    "sales_overview": "கடந்த 90 நாட்களின் வருவாய் போக்கு",
-    "top_products": "முதன்மை பொருட்களின் மதிப்பிடப்பட்ட வருவாய்",
-    "regional_performance": "பிராந்திய வாரியான வருவாய் பங்கு",
-    "revenue_decline": "வீழ்ச்சி காலத்தின் வார வருவாய் ஒப்பீடு",
-    "revenue_declineComparison": "{{label}}: வாரம்-க்கு-வாரம் {{change}}",
-    "channel_mix": "விற்பனை சேனல் வாரியான வருவாய் பங்கு",
-    "axis": {
-      "date": "தேதி",
-      "revenue": "வருவாய் (₹)",
-      "region": "பிராந்தியம்",
-      "period": "காலம்"
-    }
-  },
-  "starterQuestions": [
-    "இந்த மாதம் விற்பனை எப்படி உள்ளது?",
-    "சிறந்த தயாரிப்புகளை காட்டு",
-    "பிராந்திய செயல்திறனை காட்டு",
-    "வருவாய் ஏன் குறைந்தது?",
-    "சேனல் கலவையைக் காட்டு"
-  ],
-  "errors": {
-    "emptyQuestion": "தயவுசெய்து ஒரு கேள்வியை உள்ளிடவும்.",
-    "unsupported": "இந்த கேள்வியை புரிந்துகொள்ளவில்லை. விற்பனை, பிராந்தியம், பொருட்கள் அல்லது சேனல் பற்றி கேளுங்கள்.",
-    "processing": "உங்கள் கேள்வியை செயலாக்கும்போது பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.",
-    "assistantErrorHint": "புரிந்துகொள்ளவில்லை",
-    "processingErrorHint": "பிழை ஏற்பட்டது"
-  },
-  "notFound": {
-    "title": "பக்கம் கிடைக்கவில்லை",
-    "description": "நீங்கள் தேடும் பக்கம் இல்லை அல்லது நகர்த்தப்பட்டுள்ளது.",
-    "cta": "முகப்புக்குத் திரும்பு"
   }
 }

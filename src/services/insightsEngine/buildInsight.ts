@@ -1,22 +1,22 @@
 import type { AnalyticsIntent, AnalyticsResult } from '@/types/analytics'
 import type { InsightLocale, InsightResponse, KpiCard } from '@/types/insight'
 
-import { formatKpiValue, toKpiUnit } from './formatKpi'
-import { buildTemplateContext, interpolateTemplate } from './templateContext'
-import { getInsightCatalog, normalizeInsightLocale } from './templates'
+import { getInsightCatalog } from '@/features/i18n/insightCatalog'
+import { buildTemplateContext, formatKpiValue, interpolate } from './formatKpi'
 
-function buildKpiCards(result: AnalyticsResult, locale: InsightLocale): KpiCard[] {
+function buildKpis(result: AnalyticsResult, locale: InsightLocale): KpiCard[] {
   const catalog = getInsightCatalog(locale)
   const template = catalog.intents[result.intent]
 
-  return template.kpiSpecs.map((spec) => {
-    const metric = result.metrics.find((item) => item.key === spec.metricKey)
+  return template.kpiKeys.map((key) => {
+    const metric = result.metrics.find((m) => m.key === key)
+    const label = catalog.kpiLabels[key] ?? metric?.label ?? key
     const rawValue = metric?.value ?? 0
-    const unit = toKpiUnit(metric?.unit)
+    const unit = (metric?.unit ?? 'count') as KpiCard['unit']
 
     return {
-      id: spec.metricKey,
-      label: catalog.kpiLabels[spec.labelKey] ?? metric?.label ?? spec.labelKey,
+      id: key,
+      label,
       value: formatKpiValue(rawValue, unit, locale),
       rawValue,
       unit,
@@ -28,29 +28,27 @@ function buildKpiCards(result: AnalyticsResult, locale: InsightLocale): KpiCard[
 export function buildInsight(
   intent: AnalyticsIntent,
   analyticsResult: AnalyticsResult,
-  locale: string,
+  locale: InsightLocale,
 ): InsightResponse {
-  const resolvedLocale = normalizeInsightLocale(locale)
-  const catalog = getInsightCatalog(resolvedLocale)
+  const catalog = getInsightCatalog(locale)
   const template = catalog.intents[intent]
-  const context = buildTemplateContext(analyticsResult, resolvedLocale)
-
-  if (intent === 'channel_mix') {
-    const topChannel = analyticsResult.breakdown?.find((item) => item.rank === 1)
-    context.topChannel = topChannel?.label ?? context.topChannel
-  }
+  const context = buildTemplateContext(analyticsResult, locale)
 
   return {
     intent,
-    locale: resolvedLocale,
+    locale,
+    mode: 'analytics' as const,
     entities: analyticsResult.entities,
     analytics: analyticsResult,
-    summary: interpolateTemplate(template.summary, context),
-    mockSummary: interpolateTemplate(template.summary, context),
-    kpis: buildKpiCards(analyticsResult, resolvedLocale),
+    headline: interpolate(template.headline, context),
+    bullets: template.bullets.map((b) => interpolate(b, context)),
+    kpis: buildKpis(analyticsResult, locale),
+    recommendedActions: template.recommendedActions.map((action) => ({
+      title: interpolate(action.title, context),
+      reason: interpolate(action.reason, context),
+      nextStep: interpolate(action.nextStep, context),
+    })),
     followUpQuestions: catalog.followUps[intent],
-    observations: [],
-    source: 'mock',
     generatedAt: new Date().toISOString(),
   }
 }

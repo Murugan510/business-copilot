@@ -1,171 +1,187 @@
 import { create } from 'zustand'
 
 import i18n from '@/features/i18n/i18n'
-import { getLocaleStrings } from '@/features/i18n/catalogFromLocale'
-import { tryEnhanceInsight } from '@/services/ai/enhanceInsight'
-import { isGeminiConfigured } from '@/services/ai/geminiClient'
+import { getLocaleStrings } from '@/features/i18n/localeStrings'
+import { normalizeLocale } from '@/features/i18n/insightCatalog'
+import { fetchCoachEnhancement } from '@/services/ai/coachService'
+import { fetchConversationalReply } from '@/services/ai/conversationService'
+import { formatConversationReply } from '@/services/insightsEngine/formatConversationReply'
 import {
-  processQuestion,
+  processUserQuestion,
   QuestionProcessingError,
-} from '@/services/insightsEngine/processQuestion'
+} from '@/services/insightsEngine/processUserQuestion'
 import type { ChatMessage, Locale } from '@/types/app'
 import type { InsightResponse } from '@/types/insight'
 
-import { createChatMessage } from './createChatMessage'
+import { applyCoachToInsight, applyConversationToInsight } from './coachPatch'
+
+const PROCESSING_DELAY_MS = 450
+
+function createMessage(
+  role: ChatMessage['role'],
+  content: string,
+  options?: { bullets?: string[]; insight?: InsightResponse; isError?: boolean },
+): ChatMessage {
+  return {
+    id: crypto.randomUUID(),
+    role,
+    content,
+    bullets: options?.bullets,
+    insight: options?.insight,
+    isError: options?.isError,
+    timestamp: Date.now(),
+  }
+}
+
+function delay(ms: number) {
+  return new Promise<void>((resolve) => {
+    window.setTimeout(resolve, ms)
+  })
+}
+
+function patchMessageInsight(messageId: string, patch: Partial<InsightResponse>) {
+  return (state: { messages: ChatMessage[] }) => ({
+    messages: state.messages.map((m) =>
+      m.id === messageId && m.insight ? { ...m, insight: { ...m.insight, ...patch } } : m,
+    ),
+  })
+}
+
+function commitInsightUpdate(messageId: string, insight: InsightResponse, generatedAt: string) {
+  useAppStore.setState((state) => ({
+    messages: state.messages.map((m) =>
+      m.id === messageId
+        ? {
+            ...m,
+            content: insight.headline,
+            bullets: insight.bullets,
+            insight,
+          }
+        : m,
+    ),
+    currentInsight:
+      state.currentInsight?.generatedAt === generatedAt ? insight : state.currentInsight,
+  }))
+}
+
+async function loadInsightEnrichment(
+  messageId: string,
+  question: string,
+  locale: Locale,
+  insight: InsightResponse,
+) {
+  if (insight.mode === 'conversation') {
+    const reply = await fetchConversationalReply(question, locale)
+    const updated = applyConversationToInsight(insight, reply)
+    commitInsightUpdate(messageId, updated, insight.generatedAt)
+    return
+  }
+
+  const coach = await fetchCoachEnhancement(question, locale, insight)
+  const updated = applyCoachToInsight(insight, coach)
+  commitInsightUpdate(messageId, updated, insight.generatedAt)
+}
 
 interface AppState {
   locale: Locale
   messages: ChatMessage[]
-  draft: string
-  isProcessing: boolean
-  isEnhancing: boolean
   currentInsight: InsightResponse | null
-  setDraft: (text: string) => void
+  isProcessing: boolean
+  draft: string
+  pendingQuestion: string | null
   setLocale: (locale: Locale) => void
+  setDraft: (text: string) => void
+  queueQuestion: (question: string) => void
   sendMessage: (text?: string) => Promise<void>
   clearConversation: () => void
 }
 
-const initialState = {
-  locale: 'en' as Locale,
-  messages: [] as ChatMessage[],
-  draft: '',
-  isProcessing: false,
-  isEnhancing: false,
-  currentInsight: null as InsightResponse | null,
-}
-
-function processingErrorMessage(error: unknown, locale: Locale): string {
-  if (error instanceof QuestionProcessingError) {
-    return error.message
-  }
-
-  return getLocaleStrings(locale).errors.processing
-}
-
-function createAssistantMessage(content: string, insight?: InsightResponse): ChatMessage {
-  return {
-    ...createChatMessage('assistant', content),
-    insight,
-  }
-}
-
-function replaceLastAssistantMessage(
-  messages: ChatMessage[],
-  updates: { content?: string; insight?: InsightResponse },
-): ChatMessage[] {
-  const lastIndex = messages.length - 1
-  if (lastIndex < 0 || messages[lastIndex]?.role !== 'assistant') {
-    return messages
-  }
-
-  const updated = [...messages]
-  const current = updated[lastIndex]
-  updated[lastIndex] = {
-    ...current,
-    content: updates.content ?? current.content,
-    insight: updates.insight ?? current.insight,
-    timestamp: Date.now(),
-  }
-  return updated
-}
-
 export const useAppStore = create<AppState>((set, get) => ({
-  ...initialState,
-
-  setDraft: (text) => set({ draft: text }),
+  locale: 'en',
+  messages: [],
+  currentInsight: null,
+  isProcessing: false,
+  draft: '',
+  pendingQuestion: null,
 
   setLocale: (locale) => {
     void i18n.changeLanguage(locale)
     set({ locale })
   },
 
+  setDraft: (draft) => set({ draft }),
+
+  queueQuestion: (question) => set({ pendingQuestion: question.trim() }),
+
   clearConversation: () =>
     set({
       messages: [],
-      draft: '',
       currentInsight: null,
+      draft: '',
       isProcessing: false,
-      isEnhancing: false,
+      pendingQuestion: null,
     }),
 
   sendMessage: async (text) => {
     const state = get()
     const question = (text ?? state.draft).trim()
+    if (!question || state.isProcessing) return
 
-    if (!question || state.isProcessing || state.isEnhancing) {
-      return
-    }
-
-    const userMessage = createChatMessage('user', question)
+    const locale = normalizeLocale(get().locale)
+    const userMessage = createMessage('user', question)
 
     set({
       messages: [...state.messages, userMessage],
       draft: '',
       isProcessing: true,
-      isEnhancing: false,
+      pendingQuestion: null,
     })
 
     const previousInsight = get().currentInsight
-    const locale = get().locale
 
     try {
-      const mockInsight = await Promise.resolve(processQuestion(question, locale))
+      void i18n.changeLanguage(locale)
+      await delay(PROCESSING_DELAY_MS)
 
-      let messagesWithAssistant = [
-        ...get().messages,
-        createAssistantMessage(mockInsight.summary, mockInsight),
-      ]
+      const result = processUserQuestion(question, locale)
+      let insight = result.insight
 
-      set({
-        messages: messagesWithAssistant,
-        currentInsight: mockInsight,
-        isProcessing: false,
-        isEnhancing: isGeminiConfigured(),
-      })
-
-      if (!isGeminiConfigured()) {
-        return
+      if (result.mode === 'conversation') {
+        insight = { ...insight, coachStatus: insight.coachStatus ?? 'loading' }
+      } else {
+        insight = { ...insight, coachStatus: 'loading' }
       }
 
-      const enhancedInsight = await tryEnhanceInsight(
-        {
-          question,
-          analyticsResult: mockInsight.analytics,
-          locale,
-          mockSummary: mockInsight.mockSummary,
-          mockFollowUpQuestions: mockInsight.followUpQuestions,
-        },
-        mockInsight,
-      )
-
-      messagesWithAssistant = replaceLastAssistantMessage(messagesWithAssistant, {
-        content: enhancedInsight.summary,
-        insight: enhancedInsight,
+      const reply = formatConversationReply(insight)
+      const assistantMessage = createMessage('assistant', reply.content, {
+        bullets: reply.bullets,
+        insight,
       })
-
-      set({
-        messages: messagesWithAssistant,
-        currentInsight: enhancedInsight,
-        isEnhancing: false,
-      })
-    } catch (error) {
-      const assistantMessage = createChatMessage(
-        'assistant',
-        processingErrorMessage(error, locale),
-      )
 
       set({
         messages: [...get().messages, assistantMessage],
+        currentInsight: insight,
+        isProcessing: false,
+      })
+
+      void loadInsightEnrichment(assistantMessage.id, question, locale, insight).catch(() => {
+        useAppStore.setState(
+          patchMessageInsight(assistantMessage.id, {
+            coachStatus: insight.mode === 'conversation' ? 'idle' : 'unavailable',
+          }),
+        )
+      })
+    } catch (error) {
+      const message =
+        error instanceof QuestionProcessingError
+          ? error.message
+          : getLocaleStrings(locale).errors.processing
+
+      set({
+        messages: [...get().messages, createMessage('assistant', message, { isError: true })],
         currentInsight: previousInsight,
         isProcessing: false,
-        isEnhancing: false,
       })
     }
   },
 }))
-
-export function resetAppStore(): void {
-  useAppStore.setState({ ...initialState })
-  void i18n.changeLanguage('en')
-}

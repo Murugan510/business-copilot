@@ -1,55 +1,42 @@
-export const ANALYTICS_INTENTS = [
-  'sales_overview',
-  'top_products',
-  'regional_performance',
-  'revenue_decline',
-  'channel_mix',
-] as const
-
-export type AnalyticsIntent = (typeof ANALYTICS_INTENTS)[number]
+export type AnalyticsIntent =
+  | 'sales_overview'
+  | 'top_products'
+  | 'regional_performance'
+  | 'revenue_decline'
+  | 'attention_needed'
 
 export interface AnalyticsEntities {
-  regionId?: string
+  region?: string
+  product?: string
   channel?: string
-  category?: string
-  periodStart?: string
-  periodEnd?: string
+  period?: string
 }
 
-export interface IntentClassification {
-  intent: AnalyticsIntent
-  entities: AnalyticsEntities
-  matchedKeywords: string[]
-}
-
-export type MetricUnit = 'currency' | 'percent' | 'count'
-
-export interface AnalyticsMetric {
+export interface MetricValue {
   key: string
   label: string
   value: number
-  unit?: MetricUnit
-  change?: number
+  unit: 'currency' | 'percent' | 'count' | 'text'
   changeLabel?: string
 }
 
-export interface AnalyticsSeriesPoint {
+export interface SeriesPoint {
   label: string
   value: number
+  group?: string
 }
 
-export interface AnalyticsBreakdownItem {
-  id: string
+export interface BreakdownItem {
   label: string
   value: number
+  rank: number
   share?: number
-  rank?: number
 }
 
-export interface AnalyticsComparison {
+export interface ComparisonItem {
   label: string
-  current: number
-  previous: number
+  value: number
+  priorValue: number
   changePercent: number
 }
 
@@ -57,9 +44,8 @@ export interface AnalyticsResult {
   intent: AnalyticsIntent
   entities: AnalyticsEntities
   summary: string
-  metrics: AnalyticsMetric[]
-  series?: AnalyticsSeriesPoint[]
-  breakdown?: AnalyticsBreakdownItem[]
-  comparison?: AnalyticsComparison
-  generatedAt: string
+  metrics: MetricValue[]
+  series?: SeriesPoint[]
+  breakdown?: BreakdownItem[]
+  comparison?: ComparisonItem[]
 }

@@ -1,108 +1,54 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
-import {
-  getNarrationLanguage,
-  isSpeechSynthesisSupported,
-  pickVoiceForLocale,
-} from '@/services/voice'
+import { buildNarrationScript } from '@/services/voice/buildNarrationScript'
+import { getNarrationLanguage, pickVoiceForLocale } from '@/services/voice/speechLocales'
+import { isSpeechSynthesisSupported } from '@/services/voice/speechSupport'
 import type { Locale } from '@/types/app'
+import type { InsightResponse } from '@/types/insight'
 
-function loadVoices(): SpeechSynthesisVoice[] {
-  if (!isSpeechSynthesisSupported()) {
-    return []
-  }
-  return window.speechSynthesis.getVoices()
-}
-
-interface UseSpeechNarrationOptions {
-  locale: Locale
-}
-
-export function useSpeechNarration({ locale }: UseSpeechNarrationOptions) {
+export function useSpeechNarration(locale: Locale) {
   const [isSpeaking, setIsSpeaking] = useState(false)
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   const supported = isSpeechSynthesisSupported()
 
   const stop = useCallback(() => {
-    if (!supported) {
-      return
-    }
+    if (!supported) return
     window.speechSynthesis.cancel()
-    utteranceRef.current = null
     setIsSpeaking(false)
   }, [supported])
 
-  const speak = useCallback(
-    (text: string) => {
-      if (!supported || !text.trim()) {
-        return
-      }
-
+  const speakInsight = useCallback(
+    (insight: InsightResponse) => {
+      if (!supported) return
       stop()
-
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = getNarrationLanguage(locale)
-
-      const voices = loadVoices()
-      const voice = pickVoiceForLocale(locale, voices)
-      if (voice) {
-        utterance.voice = voice
-      }
-
-      utterance.onend = () => {
-        utteranceRef.current = null
-        setIsSpeaking(false)
-      }
-
-      utterance.onerror = () => {
-        utteranceRef.current = null
-        setIsSpeaking(false)
-      }
-
-      utteranceRef.current = utterance
+      const text = buildNarrationScript(insight)
+      const u = new SpeechSynthesisUtterance(text)
+      u.lang = getNarrationLanguage(locale)
+      const voice = pickVoiceForLocale(locale, window.speechSynthesis.getVoices())
+      if (voice) u.voice = voice
+      u.onend = () => setIsSpeaking(false)
+      u.onerror = () => setIsSpeaking(false)
       setIsSpeaking(true)
-      window.speechSynthesis.speak(utterance)
+      window.speechSynthesis.speak(u)
     },
     [locale, stop, supported],
   )
 
-  const toggle = useCallback(
-    (text: string) => {
-      if (isSpeaking) {
-        stop()
-        return
-      }
-      speak(text)
-    },
-    [isSpeaking, speak, stop],
-  )
-
   useEffect(() => {
-    if (!supported) {
-      return
-    }
-
-    const refreshVoices = () => {
-      loadVoices()
-    }
-
-    refreshVoices()
-    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices)
+    if (!supported) return
+    const fn = () => window.speechSynthesis.getVoices()
+    fn()
+    window.speechSynthesis.addEventListener('voiceschanged', fn)
     return () => {
-      window.speechSynthesis.removeEventListener('voiceschanged', refreshVoices)
+      window.speechSynthesis.removeEventListener('voiceschanged', fn)
       stop()
     }
   }, [stop, supported])
 
-  useEffect(() => {
-    stop()
-  }, [locale, stop])
-
   return {
-    supported,
     isSpeaking,
-    speak,
+    speakInsight,
     stop,
-    toggle,
+    supported,
+    toggle: (insight: InsightResponse) => (isSpeaking ? stop() : speakInsight(insight)),
   }
 }

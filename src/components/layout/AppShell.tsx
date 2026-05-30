@@ -1,12 +1,16 @@
-import { Outlet } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 import { AppHeader } from './AppHeader'
 
-export function AppShell() {
+interface AppShellProps {
+  children: ReactNode
+}
+
+export function AppShell({ children }: AppShellProps) {
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <AppHeader />
-      <Outlet />
+      <main className="flex min-h-0 flex-1 flex-col">{children}</main>
     </div>
   )
 }

@@ -1,184 +1,138 @@
-import type { AnalyticsEntities, AnalyticsIntent, IntentClassification } from '@/types/analytics'
+import type { AnalyticsIntent } from '@/types/analytics'
+
+import { LOCALE_INTENT_KEYWORDS } from './intentKeywords'
 
 interface IntentRule {
   intent: AnalyticsIntent
   keywords: string[]
+  priority: number
 }
 
-const INTENT_RULES: IntentRule[] = [
+const BASE_RULES: IntentRule[] = [
+  {
+    intent: 'attention_needed',
+    priority: 90,
+    keywords: [
+      'attention',
+      'needs attention',
+      'need attention',
+      'what needs',
+      'priority',
+      'focus',
+      'urgent',
+      'concern',
+      'alert',
+      'what should i do',
+      'next step',
+      'needs focus',
+      'north region',
+      'in north',
+    ],
+  },
   {
     intent: 'revenue_decline',
+    priority: 80,
     keywords: [
       'decline',
-      'declining',
-      'drop',
+      'declined',
       'dropped',
+      'drop',
+      'fell',
       'decrease',
       'decreased',
       'down',
-      'dip',
-      'fall',
-      'falling',
-      'slump',
-      'slowdown',
+      'electronics sales',
+      'electronics declining',
+      'why are electronics',
+      'why did revenue',
+      'revenue drop',
+      'revenue fell',
     ],
   },
   {
     intent: 'top_products',
+    priority: 70,
     keywords: [
       'top product',
       'top products',
       'best product',
+      'best products',
+      'product performance',
       'best selling',
-      'bestseller',
-      'best sellers',
-      'product ranking',
-      'leading product',
-      'highest selling product',
+      'top selling',
+      'show products',
+      'show top',
     ],
   },
   {
     intent: 'regional_performance',
+    priority: 60,
     keywords: [
-      'by region',
+      'region',
       'regional',
-      'region performance',
-      'regions',
-      'south region',
-      'north region',
-      'east region',
-      'west region',
-      'which region',
-      'strongest region',
-      'best region',
-    ],
-  },
-  {
-    intent: 'channel_mix',
-    keywords: [
-      'channel',
-      'channels',
-      'channel mix',
-      'online',
-      'retail',
-      'partner',
-      'distribution',
-      'sales mix',
-      'where are we selling',
+      'regional performance',
+      'territory',
+      'by region',
+      'north',
+      'south',
+      'east',
+      'west',
+      'performance by region',
     ],
   },
   {
     intent: 'sales_overview',
+    priority: 50,
     keywords: [
+      'sales',
+      'revenue',
       'overview',
-      'summary',
-      'total sales',
-      'total revenue',
       'how are sales',
       'how are we doing',
-      'sales performance',
-      'revenue summary',
-      'overall performance',
+      'this month',
       'q1',
       'quarter',
+      'sales this month',
+      'monthly sales',
+      'compare',
+      'last quarter',
+      'online channel',
     ],
   },
 ]
 
-const REGION_ALIASES: Record<string, string> = {
-  south: 'south',
-  north: 'north',
-  east: 'east',
-  west: 'west',
-}
+function mergeLocaleKeywords(): IntentRule[] {
+  const merged = BASE_RULES.map((rule) => ({ ...rule, keywords: [...rule.keywords] }))
 
-const CHANNEL_ALIASES: Record<string, string> = {
-  online: 'online',
-  retail: 'retail',
-  partner: 'partner',
-  partners: 'partner',
-}
-
-const CATEGORY_ALIASES: Record<string, string> = {
-  electronics: 'electronics',
-  electronic: 'electronics',
-  apparel: 'apparel',
-  clothing: 'apparel',
-  home: 'home',
-}
-
-function extractEntities(question: string): AnalyticsEntities {
-  const normalized = question.toLowerCase()
-  const entities: AnalyticsEntities = {}
-
-  for (const [alias, regionId] of Object.entries(REGION_ALIASES)) {
-    if (normalized.includes(alias)) {
-      entities.regionId = regionId
-      break
+  for (const localeKeywords of Object.values(LOCALE_INTENT_KEYWORDS)) {
+    for (const rule of merged) {
+      const extra = localeKeywords[rule.intent]
+      if (extra) rule.keywords.push(...extra)
     }
   }
 
-  for (const [alias, channel] of Object.entries(CHANNEL_ALIASES)) {
-    if (normalized.includes(alias)) {
-      entities.channel = channel
-      break
-    }
-  }
-
-  for (const [alias, category] of Object.entries(CATEGORY_ALIASES)) {
-    if (normalized.includes(alias)) {
-      entities.category = category
-      break
-    }
-  }
-
-  if (normalized.includes('january') || normalized.includes('jan ')) {
-    entities.periodStart = '2025-01-01'
-    entities.periodEnd = '2025-01-31'
-  } else if (normalized.includes('february') || normalized.includes('feb ')) {
-    entities.periodStart = '2025-02-01'
-    entities.periodEnd = '2025-02-28'
-  } else if (normalized.includes('march') || normalized.includes('mar ')) {
-    entities.periodStart = '2025-03-01'
-    entities.periodEnd = '2025-03-31'
-  } else if (normalized.includes('q1') || normalized.includes('quarter')) {
-    entities.periodStart = '2025-01-01'
-    entities.periodEnd = '2025-03-31'
-  }
-
-  return entities
+  return merged
 }
 
-export function classifyIntent(question: string): IntentClassification {
-  const normalized = question.trim().toLowerCase()
+const rules = mergeLocaleKeywords()
 
-  if (!normalized) {
-    return {
-      intent: 'sales_overview',
-      entities: { periodStart: '2025-01-01', periodEnd: '2025-03-31' },
-      matchedKeywords: [],
-    }
-  }
+export function classifyIntent(question: string): AnalyticsIntent | null {
+  const normalized = question.toLowerCase().trim()
+  if (!normalized) return null
 
-  const entities = extractEntities(question)
+  let best: { intent: AnalyticsIntent; score: number } | null = null
 
-  for (const rule of INTENT_RULES) {
-    const matchedKeywords = rule.keywords.filter((keyword) => normalized.includes(keyword))
-    if (matchedKeywords.length > 0) {
-      return {
-        intent: rule.intent,
-        entities,
-        matchedKeywords,
+  for (const rule of rules) {
+    for (const keyword of rule.keywords) {
+      const key = keyword.toLowerCase()
+      if (!normalized.includes(key)) continue
+
+      const score = rule.priority + key.length
+      if (!best || score > best.score) {
+        best = { intent: rule.intent, score }
       }
     }
   }
 
-  return {
-    intent: 'sales_overview',
-    entities:
-      entities.periodStart && entities.periodEnd
-        ? entities
-        : { ...entities, periodStart: '2025-01-01', periodEnd: '2025-03-31' },
-    matchedKeywords: [],
-  }
+  return best?.intent ?? null
 }

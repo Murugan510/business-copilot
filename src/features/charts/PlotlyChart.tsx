@@ -1,45 +1,41 @@
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense } from 'react'
+import type { Config, Layout } from 'plotly.js'
 
 import { Skeleton } from '@/components/ui/skeleton'
-import { DEFAULT_CHART_CONFIG } from '@/services/chartBuilder/theme'
 import type { ChartSpec } from '@/types/chart'
 
-const LazyPlotlyPlot = lazy(() => import('./PlotlyPlot'))
+const LazyPlot = lazy(() => import('./PlotlyPlot'))
 
-interface PlotlyChartProps {
-  spec: ChartSpec
+const readOnlyLayout: Partial<Layout> = {
+  dragmode: false,
+  xaxis: { fixedrange: true },
+  yaxis: { fixedrange: true },
 }
 
-function ChartFallback() {
-  return <Skeleton className="h-full min-h-[240px] w-full rounded-lg" />
+const readOnlyConfig: Partial<Config> = {
+  displayModeBar: false,
+  responsive: true,
+  scrollZoom: false,
+  doubleClick: false,
+  editable: false,
 }
 
-export function PlotlyChart({ spec }: PlotlyChartProps) {
-  const layout = useMemo(
-    () => ({
-      ...spec.layout,
-      autosize: true,
-    }),
-    [spec.layout],
-  )
-
-  const config = useMemo(
-    () => ({
-      ...DEFAULT_CHART_CONFIG,
-      ...spec.config,
-    }),
-    [spec.config],
-  )
-
+export function PlotlyChart({ spec }: { spec: ChartSpec }) {
   return (
-    <div className="h-[min(320px,50vh)] w-full min-w-0">
-      <Suspense fallback={<ChartFallback />}>
-        <LazyPlotlyPlot
+    <div className="h-[280px] w-full">
+      <Suspense fallback={<Skeleton className="h-full w-full" />}>
+        <LazyPlot
           data={spec.data}
-          layout={layout}
-          config={config}
+          layout={{
+            ...spec.layout,
+            ...readOnlyLayout,
+            autosize: true,
+            xaxis: { ...spec.layout.xaxis, ...readOnlyLayout.xaxis },
+            yaxis: { ...spec.layout.yaxis, ...readOnlyLayout.yaxis },
+          }}
+          config={{ ...readOnlyConfig, ...spec.config }}
           useResizeHandler
-          className="size-full"
+          className="size-full select-none"
           style={{ width: '100%', height: '100%' }}
         />
       </Suspense>

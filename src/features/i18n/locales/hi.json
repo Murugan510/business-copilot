@@ -1,0 +1,334 @@
+{
+  "app": {
+    "name": "Mitra",
+    "tagline": "आपका AI Business Companion"
+  },
+  "nav": {
+    "home": "होम",
+    "companion": "साथी"
+  },
+  "language": {
+    "label": "भाषा",
+    "en": "English",
+    "ta": "Tamil",
+    "hi": "Hindi"
+  },
+  "home": {
+    "welcomeLine1": "स्वागत है।",
+    "eyebrow": "आपका AI Business Companion",
+    "askCompanion": "Mitra से पूछें",
+    "askCompanionDesc": "Mitra से बात करें—डैशबोर्ड नहीं, जवाब।",
+    "tryAsking": "ऐसे पूछें",
+    "companionQuestions": [
+      "इस महीने बिक्री कैसी है?",
+      "किस पर ध्यान देना है?",
+      "शीर्ष उत्पाद दिखाएं।"
+    ]
+  },
+  "attentionCenter": {
+    "title": "ध्यान केंद्र",
+    "severity": {
+      "critical": "गंभीर",
+      "warning": "चेतावनी",
+      "positive": "अवसर"
+    },
+    "items": {
+      "north_missed_target": "उत्तरी क्षेत्र ने लक्ष्य पूरा नहीं किया",
+      "electronics_declined": "इलेक्ट्रॉनिक्स बिक्री में गिरावट",
+      "online_growing": "ऑनलाइन चैनल तेजी से बढ़ रहा है"
+    },
+    "questions": {
+      "north_missed_target": "उत्तरी क्षेत्र में किस पर ध्यान देना है?",
+      "electronics_declined": "इलेक्ट्रॉनिक्स बिक्री क्यों घट रही है?",
+      "online_growing": "ऑनलाइन चैनल का प्रदर्शन कैसा है?"
+    }
+  },
+  "coach": {
+    "title": "Mitra Coach",
+    "panelTitle": "Mitra Coach",
+    "panelDescription": "सलाह, recovery plans और meeting prep—सिर्फ charts नहीं।",
+    "loading": "Mitra सोच रहा है…",
+    "aiEnhanced": "AI-enhanced",
+    "possibleCauses": "संभावित कारण",
+    "suggestedActions": "सुझाई गई कार्रवाइयां",
+    "risks": "जोखिम",
+    "opportunities": "अवसर",
+    "prompts": [
+      "बिक्री में सुधार कैसे करूं?",
+      "इस सप्ताह किस पर ध्यान दूं?",
+      "उत्तर क्षेत्र के लिए recovery plan बनाएं।",
+      "मैं अपनी टीम से क्या पूछूं?",
+      "मेरी sales review meeting की तैयारी करें।"
+    ]
+  },
+  "conversation": {
+    "greetingBullets": [
+      "मैं बता सकता हूं कि आपके sales data में क्या हुआ।",
+      "किस पर ध्यान दें और आगे क्या करें — इस पर सलाह दे सकता हूं।",
+      "English, Tamil या Hindi में पूछें।"
+    ],
+    "thanksReply": "आपका स्वागत है! sales, regions या priorities पर और पूछ सकते हैं।",
+    "helpReply": "मैं Mitra हूं — आपका AI business companion।",
+    "helpBullets": [
+      "revenue, regions, products या attention के बारे में पूछें।",
+      "risks, opportunities और next steps पर coaching पाएं।",
+      "voice या type — English, Tamil, Hindi।"
+    ],
+    "defaultReply": "मैं आपके business को समझने और अगला कदम तय करने में मदद के लिए यहां हूं।",
+    "defaultBullets": [
+      "इस महीने की sales या regional performance पूछें।",
+      "या इस सप्ताह किस पर focus करें — यह पूछें।"
+    ],
+    "thinking": "Mitra typing…"
+  },
+  "dailyCompanion": {
+    "greeting": {
+      "morning": "सुप्रभात, {{name}}.",
+      "afternoon": "नमस्कार, {{name}}.",
+      "evening": "शुभ संध्या, {{name}}.",
+      "night": "नमस्कार, {{name}}."
+    },
+    "subtitle": "आज की प्राथमिकताएं:",
+    "recommendedFocus": "आज अनुशंसित फोकस",
+    "defaultName": "मित्र"
+  },
+  "briefing": {
+    "title": "तिमाही सारांश",
+    "periodHint": "पिछली तिमाही का प्रदर्शन",
+    "headlineUp": "जनवरी से मार्च तक राजस्व {{percent}}% बढ़ा।",
+    "headlineDown": "जनवरी से मार्च तक राजस्व {{percent}}% घटा।",
+    "revenue": "राजस्व",
+    "growth": "वृद्धि",
+    "targetAchievement": "लक्ष्य प्राप्ति",
+    "topRegion": "शीर्ष क्षेत्र",
+    "attentionNeeded": "ध्यान आवश्यक",
+    "recommendedAction": "अनुशंसित कार्रवाई",
+    "status": {
+      "quarterTotal": "Q1 कुल",
+      "growing": "बढ़ रहा",
+      "declining": "गिरावट",
+      "onTrack": "ट्रैक पर",
+      "belowTarget": "लक्ष्य से कम"
+    }
+  },
+  "companion": {
+    "title": "Business Companion",
+    "subtitle": "क्या हुआ, क्यों हुआ और आगे क्या करें—पूछें।",
+    "conversation": "बातचीत",
+    "conversationHint": "सरल भाषा में पूछें—कोई SQL या फ़िल्टर नहीं।",
+    "insights": "अंतर्दृष्टि",
+    "insightsHint": "साक्ष्य और अनुशंसित कार्रवाइयां यहाँ दिखती हैं।",
+    "placeholder": "Mitra से पूछें…",
+    "send": "संदेश भेजें",
+    "typing": "विश्लेषण",
+    "analyzing": "Mitra आपके business data का विश्लेषण कर रहा है…",
+    "emptyTitle": "Mitra से कुछ भी पूछें।",
+    "emptyDescription": "क्या हुआ, क्यों, और आगे क्या करें—पूछें।",
+    "suggestedQuestions": "सुझाए गए प्रश्न",
+    "starterQuestions": [
+      "इस महीने बिक्री कैसी है?",
+      "किस पर ध्यान देना है?",
+      "शीर्ष उत्पाद दिखाएं।",
+      "क्षेत्रीय प्रदर्शन दिखाएं।"
+    ]
+  },
+  "insight": {
+    "summary": "सारांश",
+    "kpis": "मुख्य संख्याएं",
+    "charts": "दृश्य साक्ष्य",
+    "recommendedActions": "अनुशंसित कार्रवाइयां",
+    "followUps": "और जानें",
+    "emptyTitle": "आपका अंतर्दृष्टि कैनवास",
+    "emptyDescription": "सारांश, KPI, चार्ट और अगले कदम देखने के लिए प्रश्न पूछें।",
+    "updating": "अपडेट हो रहा है",
+    "attentionCards": "प्राथमिकता संकेत"
+  },
+  "voice": {
+    "listening": "सुन रहा है…",
+    "startListening": "वॉइस इनपुट शुरू करें",
+    "stopListening": "वॉइस इनपुट बंद करें",
+    "listen": "सुनें",
+    "stop": "रोकें",
+    "unavailable": "इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है"
+  },
+  "errors": {
+    "emptyQuestion": "कृपया एक प्रश्न दर्ज करें।",
+    "unsupported": "यह प्रश्न समझ नहीं आया। सुझाए गए प्रश्न आज़माएं।",
+    "processing": "आपके प्रश्न को संसाधित करते समय त्रुटि हुई।"
+  },
+  "insightCatalog": {
+    "momentumImproved": "सुधार",
+    "momentumSoftened": "धीमा",
+    "kpiLabels": {
+      "total_revenue": "कुल राजस्व",
+      "target_attainment": "लक्ष्य प्राप्ति",
+      "jan_to_mar_change": "जन → मार्च परिवर्तन",
+      "top_region": "शीर्ष क्षेत्र",
+      "top_product_revenue": "शीर्ष उत्पाद राजस्व",
+      "electronics_share": "इलेक्ट्रॉनिक्स हिस्सा",
+      "catalog_coverage": "शीर्ष 5 का Q1 हिस्सा",
+      "leader_revenue": "अग्रणी क्षेत्र राजस्व",
+      "leader_share": "अग्रणी क्षेत्र हिस्सा",
+      "laggard_attainment": "सबसे कम प्राप्ति",
+      "prior_week_revenue": "पिछले सप्ताह राजस्व",
+      "decline_week_revenue": "गिरावट सप्ताह राजस्व",
+      "week_over_week_change": "सप्ताह-दर-सप्ताह परिवर्तन",
+      "north_attainment": "उत्तर लक्ष्य प्राप्ति",
+      "north_growth": "उत्तर वृद्धि",
+      "online_growth": "ऑनलाइन चैनल वृद्धि",
+      "decline_impact": "गिरावट सप्ताह प्रभाव"
+    },
+    "chartTitles": {
+      "sales_overview": "मासिक राजस्व प्रवृत्ति",
+      "top_products": "राजस्व के अनुसार शीर्ष उत्पाद",
+      "regional_performance": "क्षेत्र के अनुसार राजस्व",
+      "revenue_decline": "सप्ताह-दर-सप्ताह तुलना",
+      "attention_needed": "चैनल गति (जन–मार्च)"
+    },
+    "intents": {
+      "sales_overview": {
+        "headline": "इस महीने बिक्री सकारात्मक दिशा में है।",
+        "bullets": [
+          "राजस्व {{totalRevenue}} तक पहुंच गया है ({{targetAttainment}} लक्ष्य)।",
+          "उत्तरी क्षेत्र को अभी भी विशेष ध्यान की आवश्यकता है।",
+          "{{topRegion}} ने क्षेत्रीय प्रदर्शन में अग्रणीता हासिल की।"
+        ],
+        "kpiKeys": ["total_revenue", "target_attainment", "jan_to_mar_change"],
+        "recommendedActions": [
+          {
+            "title": "उत्तर पुनर्प्राप्ति योजना की समीक्षा करें",
+            "reason": "उत्तर {{northAttainment}} प्राप्ति पर लक्ष्य चूक गया।",
+            "nextStep": "माह समापन से पहले pipeline review निर्धारित करें।"
+          },
+          {
+            "title": "ऑनलाइन अभियान निवेश बढ़ाएं",
+            "reason": "ऑनलाइन चैनल जन–मार्च में {{onlineGrowth}} बढ़ा।",
+            "nextStep": "डिजिटल गति के साथ marketing खर्च संरेखित करें।"
+          },
+          {
+            "title": "दक्षिण क्षेत्र प्रदर्शन का जश्न मनाएं",
+            "reason": "{{topRegion}} ने Q1 क्षेत्रीय प्रदर्शन में अग्रणीता हासिल की।",
+            "nextStep": "साप्ताहिक standup में South playbook साझा करें।"
+          }
+        ]
+      },
+      "top_products": {
+        "headline": "{{topProduct}} {{electronicsShare}} श्रेणी हिस्से के साथ Q1 में अग्रणी।",
+        "bullets": [
+          "इलेक्ट्रॉनिक्स विक्रय प्रबंधकों के लिए शीर्ष श्रेणी बनी हुई है।",
+          "शीर्ष 5 उत्पाद Q1 राजस्व का अधिकांश हिस्सा कवर करते हैं।",
+          "Home & Living सबसे मजबूत अनुसरण श्रेणी है।"
+        ],
+        "kpiKeys": ["top_product_revenue", "electronics_share", "catalog_coverage"],
+        "recommendedActions": [
+          {
+            "title": "इलेक्ट्रॉनिक्स इन्वेंटरी जांचें",
+            "reason": "{{topProduct}} {{electronicsShare}} हिस्से के साथ अग्रणी।",
+            "nextStep": "मांग बढ़ने से पहले stock levels पुष्टि करें।"
+          },
+          {
+            "title": "cross-sell ऑफ़र के साथ शीर्ष उत्पाद जोड़ें",
+            "reason": "शीर्ष 5 उत्पाद Q1 राजस्व का अधिकांश हिस्सा कवर करते हैं।",
+            "nextStep": "कम प्रदर्शन वाले क्षेत्रों में bundles लॉन्च करें।"
+          }
+        ]
+      },
+      "regional_performance": {
+        "headline": "{{leaderRegion}} Q1 में अग्रणी; {{laggardRegion}} को सहायता चाहिए।",
+        "bullets": [
+          "दक्षिण राजस्व और प्राप्ति दोनों में सबसे मजबूत क्षेत्र है।",
+          "उत्तर घट रहा है और Q1 लक्ष्य चूक गया।",
+          "क्षेत्रीय अंतर असमान pipeline स्वास्थ्य दर्शाते हैं।"
+        ],
+        "kpiKeys": ["leader_revenue", "leader_share", "laggard_attainment"],
+        "recommendedActions": [
+          {
+            "title": "उत्तर pipeline review निर्धारित करें",
+            "reason": "{{laggardRegion}} को {{laggardAttainment}} प्राप्ति पर सहायता चाहिए।",
+            "nextStep": "इस सप्ताह North sales lead से मिलें।"
+          },
+          {
+            "title": "दक्षिण playbook दर्ज करें",
+            "reason": "{{leaderRegion}} Q1 में राजस्व और प्राप्ति में अग्रणी।",
+            "nextStep": "East और West में जीतने की रणनीति दोहराएं।"
+          }
+        ]
+      },
+      "revenue_decline": {
+        "headline": "गिरावट सप्ताह में {{declineRegion}} में राजस्व {{weekChange}} गिरा।",
+        "bullets": [
+          "गिरावट से पहले पिछले सप्ताह राजस्व {{priorWeekRevenue}} था।",
+          "गिरावट सप्ताह राजस्व {{declineWeekRevenue}} पर आया।",
+          "यह गिरावट उत्तर क्षेत्र underperformance से जुड़ी है।"
+        ],
+        "kpiKeys": ["prior_week_revenue", "decline_week_revenue", "week_over_week_change"],
+        "recommendedActions": [
+          {
+            "title": "उत्तर में खोए deals की जांच करें",
+            "reason": "गिरावट सप्ताह में राजस्व {{weekChange}} गिरा।",
+            "nextStep": "17 मार्च सप्ताह के लिए deal pipeline review करें।"
+          },
+          {
+            "title": "मौसमी vs pipeline प्रभाव पुष्टि करें",
+            "reason": "गिरावट से पहले सप्ताह {{priorWeekRevenue}} था।",
+            "nextStep": "जांचें कि गिरावट आवर्ती है या एक बार की।"
+          }
+        ]
+      },
+      "attention_needed": {
+        "headline": "उत्तर क्षेत्र {{northAttainment}} प्राप्ति पर लक्ष्य चूक गया।",
+        "bullets": [
+          "उत्तर वृद्धि {{northGrowth}} है—एकमात्र घटता क्षेत्र।",
+          "ऑनलाइन चैनल जन–मार्च में {{onlineGrowth}} बढ़ा—निवेश जारी रखें।",
+          "गिरावट सप्ताह प्रभाव सबसे तत्काल संकेत है।"
+        ],
+        "kpiKeys": ["north_attainment", "north_growth", "online_growth", "decline_impact"],
+        "recommendedActions": [
+          {
+            "title": "उत्तर क्षेत्र pipeline review करें",
+            "reason": "उत्तर {{northAttainment}} प्राप्ति पर लक्ष्य चूक गया।",
+            "nextStep": "माह समापन से पहले recovery actions को प्राथमिकता दें।"
+          },
+          {
+            "title": "ऑनलाइन वृद्धि के साथ marketing संरेखित करें",
+            "reason": "ऑनलाइन चैनल जन–मार्च में {{onlineGrowth}} बढ़ा।",
+            "nextStep": "डिजिटल campaign निवेश बढ़ाएं।"
+          },
+          {
+            "title": "गिरावट सप्ताह प्रभाव को संबोधित करें",
+            "reason": "उत्तर वृद्धि {{northGrowth}}—एकमात्र घटता क्षेत्र।",
+            "nextStep": "मार्च गिरावट सप्ताह की तुरंत जांच करें।"
+          }
+        ]
+      }
+    },
+    "followUps": {
+      "sales_overview": [
+        "क्षेत्रीय प्रदर्शन दिखाएं।",
+        "किस पर ध्यान देना है?",
+        "शीर्ष उत्पाद दिखाएं।",
+        "पिछली तिमाही से तुलना करें।"
+      ],
+      "top_products": [
+        "इस महीने बिक्री कैसी है?",
+        "क्षेत्रीय प्रदर्शन दिखाएं।",
+        "राजस्व क्यों गिरा?"
+      ],
+      "regional_performance": [
+        "किस पर ध्यान देना है?",
+        "राजस्व क्यों गिरा?",
+        "शीर्ष उत्पाद दिखाएं।"
+      ],
+      "revenue_decline": [
+        "किस पर ध्यान देना है?",
+        "क्षेत्रीय प्रदर्शन दिखाएं।",
+        "इस महीने बिक्री कैसी है?"
+      ],
+      "attention_needed": [
+        "क्षेत्रीय प्रदर्शन दिखाएं।",
+        "राजस्व क्यों गिरा?",
+        "इस महीने बिक्री कैसी है?"
+      ]
+    }
+  }
+}

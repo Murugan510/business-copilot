@@ -1,3 +1,3 @@
-export { AskWorkspacePage } from './AskWorkspacePage'
-export { LandingPage } from './LandingPage'
+export { CompanionPage } from './CompanionPage'
+export { HomePage } from './HomePage'
 export { NotFoundPage } from './NotFoundPage'

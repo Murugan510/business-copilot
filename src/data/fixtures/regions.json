@@ -1,0 +1,34 @@
+[
+  {
+    "id": "south",
+    "name": "South",
+    "q1Revenue": 402000,
+    "q1Target": 360000,
+    "growthPercent": 14.2,
+    "status": "strong"
+  },
+  {
+    "id": "north",
+    "name": "North",
+    "q1Revenue": 248000,
+    "q1Target": 320000,
+    "growthPercent": -8.4,
+    "status": "declining"
+  },
+  {
+    "id": "east",
+    "name": "East",
+    "q1Revenue": 210000,
+    "q1Target": 220000,
+    "growthPercent": 5.1,
+    "status": "stable"
+  },
+  {
+    "id": "west",
+    "name": "West",
+    "q1Revenue": 200473,
+    "q1Target": 210000,
+    "growthPercent": 3.8,
+    "status": "stable"
+  }
+]
