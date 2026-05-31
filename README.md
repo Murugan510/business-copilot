@@ -6,6 +6,8 @@ AI business companion for sales managers — answers, not dashboards.
 
 **Live demo:** https://sales-mitra.vercel.app/
 
+**Submission brief:** [SUBMISSION.md](./SUBMISSION.md) — analysis, design decisions, next steps, AI usage (written in place of video)
+
 ## Documentation
 
 - **[SUBMISSION.md](./SUBMISSION.md)** — assignment write-up, scope, demo script, requirement checklist

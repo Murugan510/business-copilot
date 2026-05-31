@@ -4,176 +4,179 @@
 
 Plain-language business intelligence for sales managers — answers, actions, and charts without SQL or dashboard complexity.
 
----
-
-## Links
-
-| Item | URL |
-|------|-----|
+| | |
+|---|---|
 | **Live demo** | https://sales-mitra.vercel.app/ |
 | **Repository** | https://github.com/Murugan510/business-copilot |
 | **Architecture** | [ARCHITECTURE.md](./ARCHITECTURE.md) |
-| **Local run** | `npm install && npm run dev` → http://localhost:5173 |
 
 ---
 
-## 1. Problem & approach
+## Brief write-up
 
-**Problem:** Sales managers need to know what changed in the business, why it changed, and what to do next — but traditional BI tools assume technical users, SQL, and time spent building dashboards.
-
-**Approach:** Build **Mitra**, a conversation-first companion that:
-
-- Accepts questions in plain English (plus Tamil and Hindi)
-- Returns a **structured narrative**: summary → key numbers → charts → recommended actions → optional coaching
-- Uses a **small, polished intent set** instead of an open-ended analytics platform
-
-This matches the brief: a focused BI tool for **non-technical business users**, not a half-finished Looker alternative.
+*This written submission replaces a video walkthrough. A live demo walkthrough can be provided on request.*
 
 ---
 
-## 2. Scope decisions (what we built vs skipped)
+### 1. Analysis — what I found and what I decided to act on
 
-### Built
+**What I found**
 
-- **Home** — daily priorities, attention center (severity-coded), quarter snapshot, fixed Ask Mitra bar with voice
-- **Companion** — single-column chat with inline insight cards
-- **Five analytics intents** — sales overview, regional performance, top products, revenue decline, attention needed
-- **Coaching mode** — advice questions with Mitra Coach (Gemini-enhanced, static fallback)
-- **Conversation mode** — greetings and small talk (“Hi”) without erroring
-- **Plotly charts** — all visual evidence via Plotly only
-- **i18n** — EN / TA / HI + language selector
-- **Voice** — speech-to-text input and listen-out on insights
+Most BI tools (Looker, Power BI, Tableau) are built for analysts, not sales managers. The typical workflow is:
 
-### Deliberately skipped
+1. Open a dashboard  
+2. Apply filters  
+3. Interpret charts  
+4. Derive actions manually  
 
-- SQL / filter builders / custom dashboard designer
-- User auth and live data warehouse
-- Broad charting library mix (Plotly only, per requirement)
-- Dozens of half-done report types
+That works when users are technical and have time. It fails for busy business users who want a direct answer: *What happened? Why? What should I do?*
 
-**Rationale:** Sharp scope beats a wide feature wishlist. Every flow in the demo is end-to-end polished.
+I also noticed three recurring pain points in sales-intelligence scenarios:
+
+- **Signal overload** — many metrics, unclear priority (North missed target vs online growing)
+- **Context switching** — charts in one tool, actions discussed elsewhere
+- **Language barrier** — global teams need plain language, not SQL or filter syntax
+
+**What I decided to act on**
+
+Instead of building another dashboard, I built **Mitra** — a companion that reverses the workflow:
+
+```
+Question → Insight → Evidence → Recommended Action
+```
+
+Concrete scope choices:
+
+| Act on | Skip (for this timeline) |
+|--------|---------------------------|
+| 5 polished question paths (sales, regions, products, decline, attention) | Open-ended “ask anything” analytics |
+| Structured insight cards (summary, KPIs, Plotly charts, actions) | SQL editor, custom dashboard builder |
+| Home “attention center” for what needs eyes today | Live warehouse integration |
+| Optional AI coach for *how* to respond, not *what* the numbers are | Letting LLMs invent KPIs |
+| EN / TA / HI + voice input | Full enterprise auth / RBAC |
+
+The fixture data tells a coherent Q1 story (South strong, North weak, online growing, March decline week) so every demo path feels realistic and decision-ready.
 
 ---
 
-## 3. Design decisions
+### 2. Design decisions — what I built and why
+
+#### Why Mitra (vs traditional BI)
+
+Traditional BI asks business users to **analyze**. Mitra **analyzes for them** and returns a decision-ready outcome.
+
+| Traditional BI | Mitra |
+|----------------|-------|
+| Navigate dashboards | Ask in plain language |
+| Configure filters | Intent understood automatically |
+| Read raw charts | Narrative + evidence inline |
+| Decide actions alone | Recommended actions + optional coach |
+
+#### Product & UX
 
 | Decision | Why |
 |----------|-----|
-| **Conversation-first layout** | Business users think in questions, not panel layouts. One feed mirrors ChatGPT-style mental models. |
-| **Static engine + optional Gemini** | KPIs and charts must be trustworthy and repeatable in demos. AI adds coaching and tone, not invented numbers. |
-| **Quarter snapshot vs “Daily Briefing” label** | Metrics are Q1 (Jan–Mar); UI renamed to “Quarter snapshot” with `Q1 · Jan–Mar` badge to avoid misleading “daily” framing. |
-| **Insight card order** | Summary → numbers → charts → actions → coach (collapsed) → explore further — prioritizes evidence before advice. |
-| **Read-only Plotly charts** | Prevents accidental pan/zoom; keeps charts presentational for business users. |
-| **Color-coded briefing KPIs** | Green/amber/blue signals match Attention Center severity language — scannable at a glance. |
+| **Conversation-first Companion** | Matches how managers already use ChatGPT-style tools; one scrollable feed, not split panels. |
+| **Home + Companion split** | Home = “what matters today”; Companion = deep Q&A. Fixed Ask Mitra bar keeps entry point always visible. |
+| **Insight card order** | Summary → key numbers → Plotly charts → actions → Mitra Coach (collapsed) → explore further. Evidence before advice. |
+| **Quarter snapshot labeling** | Data is Q1 (Jan–Mar); label says “Quarter snapshot” with `Q1 · Jan–Mar` badge — honest framing beats “Daily Briefing.” |
+| **Severity colors on Home** | Critical / warning / opportunity cards train users to scan priority before chatting. |
+| **Read-only Plotly charts** | Business users need clarity, not pan/zoom exploration. |
+| **Three response modes** | Analytics (data), coaching (advice), conversation (Hi/thanks) — avoids “I don’t understand” errors on human input. |
+
+#### Technical
+
+| Decision | Why |
+|----------|-----|
+| **React + TypeScript + Vite** | Assignment requirement; fast iteration, component model fits insight cards. |
+| **Plotly only** | Assignment requirement; one chart path (`buildCharts.ts` → `PlotlyChart.tsx`). |
+| **Static analytics engine + fixtures** | Deterministic KPIs for demos and review; no backend dependency. |
+| **Gemini as additive layer** | Coach tone and conversational polish; never the source of truth for numbers. |
+| **Static fallbacks everywhere** | App works without API keys — reliable for reviewers and interviews. |
+| **Zustand** | Lightweight chat/insight state without boilerplate. |
+| **i18next** | India-relevant locales (EN, TA, HI) with extensible registry. |
+
+#### Tradeoffs (explicit)
+
+For the take-home timeline I accepted these tradeoffs:
+
+- **Fixtures over live warehouse** — faster, reliable demo; architecture supports swapping in an API later.
+- **Keyword intent routing over ML** — predictable, debuggable; good enough for five intents.
+- **Gemini enhances coaching but does not generate KPI values** — prevents hallucinated metrics.
+- **Read-only charts over interactive exploration** — clearer for non-technical users.
+- **Written submission over video** — dense documentation for reviewers who skim; demo URL for interaction.
 
 ---
 
-## 4. How to verify assignment requirements
+### 3. What I would build next (another week)
 
-### React frontend
+**Week 2 priority stack:**
 
-- `package.json`: `react`, `react-dom`, `@vitejs/plugin-react`
-- Entry: `src/main.tsx` → `src/app/App.tsx`
+1. **Real data connector** — Replace JSON fixtures with a read-only API (semantic layer or warehouse view). Keep `InsightResponse` shape stable.
+2. **Intent robustness** — Small embedding classifier or LLM intent router with guardrails; fallback to current keyword matcher.
+3. **Citation links on coach advice** — Tie each coaching bullet to a metric ID (“North attainment 78%”) so users trust AI suggestions.
+4. **Saved threads + shareable insight links** — Managers forward “here’s what Mitra said about North” to their team.
+5. **Screenshots + onboarding** — First-run tour on Home; 30-second “try these three questions” prompt.
+6. **Streaming coach responses** — Progressive render instead of waiting for full JSON from Gemini.
+7. **Accessibility pass** — Chart aria summaries, keyboard nav on chips, reduced-motion support.
 
-### Plotly-only charts
-
-- Dependencies: `plotly.js-dist-min`, `react-plotly.js`
-- Implementation: `src/features/charts/PlotlyChart.tsx`, `src/services/chartBuilder/buildCharts.ts`
-- No other chart libraries in dependencies
-
-### Business-user focus
-
-- No SQL, code, or filter UI exposed
-- Starter prompts: “How are sales this month?”, “What needs attention?”, “Show top products.”
-- Responses use headlines, bullets, KPI cards, and plain-language actions
-
-### Interactive BI behavior
-
-Open **Companion** and try:
-
-1. “How are sales this month?” → KPIs + monthly revenue trend (Plotly line)
-2. “Show regional performance” → bar chart by region
-3. “What needs attention?” → priority narrative + channel momentum chart
-4. “Hi” → friendly conversational reply (not an error)
-5. “How can I improve sales?” → coaching mode + Mitra Coach accordion
+If I had only **two more days**, I’d ship (1) data connector stub with one live endpoint and (3) coach citations — highest trust impact.
 
 ---
 
-## 5. AI tools used
+### 4. AI tools used — and why
 
-| Tool | How it was used |
-|------|-----------------|
-| **Cursor (AI-assisted IDE)** | Implementation, refactors, i18n, UX iterations, voice bug fixes, rebrand to Mitra |
-| **Google Gemini API** | Optional coach layer, daily focus, conversational replies (`gemini-2.0-flash`) |
-| **Static fallbacks** | Ensures demo works without API keys or network |
+| Tool | Role | Why this tool |
+|------|------|----------------|
+| **Cursor** | IDE + implementation assistant | Speed on boilerplate, refactors, i18n, and UX polish while I kept architecture and product calls manual. |
+| **Google Gemini API** | Optional coach, daily focus, conversational replies | Good JSON-mode output; `gemini-2.0-flash` is fast/cheap for enhancement layers. |
+| **Static fallbacks (hand-written)** | Default when no API key | Reviewers and users always get a working demo; AI is enhancement, not dependency. |
 
-All architectural and product decisions were reviewed and scoped intentionally; AI accelerated implementation rather than defining requirements.
-
----
-
-## 6. Architecture summary
-
-See **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full walkthrough.
-
-```
-User question
-  → processUserQuestion()
-      ├─ analytics  → static engine (KPIs + Plotly) + async Gemini coach
-      ├─ coaching   → coach shell + async Gemini
-      └─ conversation → friendly reply (static + optional Gemini)
-```
-
-Data: JSON fixtures under `src/data/fixtures/` (Q1 2025 sales story).
+**Important:** AI was used to **accelerate implementation and iteration**. Business requirements, architecture, scope boundaries, UX flows, and data semantics were **designed and validated manually**. KPIs and chart values always come from the deterministic analytics engine — Gemini never invents revenue or attainment numbers.
 
 ---
 
-## 7. Demo script (2–3 minutes)
+## How to review (5 minutes)
 
-1. **Home** — Show Attention Center (critical / warning / opportunity colors) and Quarter snapshot.
-2. **Ask Mitra** — Tap “What needs attention?” or use voice.
-3. **Companion** — Walk through one analytics answer: summary → key numbers → chart → actions.
-4. **Expand Mitra Coach** — show AI coaching (or static fallback without API key).
-5. **Language** — Switch to Tamil or Hindi; show UI + insight copy update.
-6. **Conversation** — Type “Hi” to show non-analytics handling.
-
----
-
-## 8. Known limitations
-
-- Demo data is fixture-based, not a live warehouse
-- Intent matching is keyword-based (not ML classification)
-- Gemini requires `VITE_GEMINI_API_KEY` for enhanced coach/conversation; app works without it
-- No write-up video included in repo — this document serves as the written submission; a short Loom can be linked above
+1. Open https://sales-mitra.vercel.app/
+2. **Home** — Attention Center colors + Quarter snapshot KPIs
+3. Click **“What needs attention?”** or type in Ask Mitra
+4. **Companion** — confirm: summary → KPIs → Plotly chart → actions → Mitra Coach accordion
+5. Try **“Hi”** (conversation) and **“How can I improve sales?”** (coaching)
+6. Switch language to **Tamil** or **Hindi**
+7. Repo: confirm React + Plotly in `package.json` and [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
 
-## 9. Next steps (if this were production)
+## Screenshots
 
-1. Connect to Snowflake / BigQuery / Looker semantic layer API
-2. Role-based access (regional managers see only their regions)
-3. Saved conversations and shared insight links
-4. Stronger NLP (embeddings or small classifier) for intent routing
-5. Streaming responses and coach citations tied to metric IDs
+*Add PNGs to `docs/` when ready — reviewers can use the live URL until then.*
+
+| Screen | File |
+|--------|------|
+| Home | `docs/home.png` |
+| Companion insight | `docs/companion.png` |
+| Mitra Coach expanded | `docs/coach.png` |
 
 ---
 
-## 10. Checklist vs assignment
+## Requirement checklist
 
 | Requirement | Status |
 |-------------|--------|
 | BI tool for non-technical users | ✅ |
 | Plain-language interaction | ✅ |
-| Focused scope / polished workflows | ✅ |
+| Focused, polished workflows | ✅ |
 | Interactive insights (KPIs, actions, charts) | ✅ |
-| React frontend | ✅ (see repo) |
-| Plotly for all charts | ✅ (see repo) |
-| Architecture walkthrough | ✅ (this repo — ARCHITECTURE.md) |
+| React frontend | ✅ [`package.json`](./package.json) |
+| Plotly for all charts | ✅ [`PlotlyChart.tsx`](./src/features/charts/PlotlyChart.tsx) |
+| Architecture walkthrough | ✅ [ARCHITECTURE.md](./ARCHITECTURE.md) |
 | Brief write-up | ✅ (this document) |
 | Live URL | ✅ https://sales-mitra.vercel.app/ |
-| Optional video | ☐ Record and link if required |
+| Video | ✅ Replaced by written brief above |
 
 ---
 
 **Author:** Murugan  
-**Project:** Mitra (business-copilot)  
+**Project:** Mitra  
 **Stack:** React · TypeScript · Vite · Plotly · Zustand · i18next · Gemini (optional)

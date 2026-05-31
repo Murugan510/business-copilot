@@ -1,4 +1,4 @@
-# Mitra — Architecture Walkthrough
+# Mitra — Architecture & Design Decisions
 
 **Mitra** is an AI business companion for non-technical sales managers. Users ask plain-language questions; the app returns structured insights (summary, KPIs, charts, recommended actions, and optional coaching) without exposing SQL, filters, or dashboard complexity.
 
@@ -6,35 +6,76 @@ This document explains how the system is structured, why key decisions were made
 
 ---
 
+## Why this architecture
+
+For this assignment, I wanted to balance two goals:
+
+1. **Reliable business insights**
+2. **AI-assisted business guidance**
+
+One concern I had while designing the solution was ensuring that AI never became the source of truth for business metrics.
+
+For that reason, I separated the application into three layers:
+
+- **Analytics** — all KPIs, calculations, and chart data
+- **Coaching** — recommendations, risks, opportunities, and next-step guidance
+- **Conversation** — greetings, help requests, and general interactions
+
+The Analytics layer is responsible for all KPIs, calculations, and chart data.
+
+The Coaching layer is responsible for recommendations, risks, opportunities, and next-step guidance.
+
+The Conversation layer handles greetings, help requests, and general interactions.
+
+This separation allows the application to remain reliable even if AI services are unavailable. It also ensures that business numbers always come from the analytics engine while AI is used only to enhance the user experience.
+
+Another deliberate decision was using a curated dataset instead of live integrations. Given the scope and timeline of the assignment, I wanted to focus on user experience, insight presentation, and product workflows rather than infrastructure setup. The architecture is designed so that fixture data can later be replaced with APIs or warehouse integrations with minimal changes to the UI layer.
+
+---
+
 ## 1. High-level system diagram
 
+```mermaid
+flowchart TD
+    User[User] --> UI[Mitra UI<br/>Home + Companion]
+    UI --> Store[Zustand Store]
+    Store --> Router[Intent Router<br/>processUserQuestion]
+
+    Router --> Analytics[Analytics Engine<br/>classifyIntent → runQuery]
+    Router --> Coach[Coach Engine<br/>classifyCoachIntent]
+    Router --> Convo[Conversation Engine<br/>classifyConversation]
+
+    Analytics --> Builder[Insight Builder<br/>buildInsight]
+    Builder --> Charts[Plotly Charts<br/>buildCharts → PlotlyChart]
+    Builder --> Card[Response Card<br/>KPIs · Actions · Follow-ups]
+
+    Coach --> Gemini{Gemini API?}
+    Convo --> Gemini
+    Analytics --> Gemini
+
+    Gemini -->|yes| Enrich[AI-enhanced coach / reply]
+    Gemini -->|no| Static[Static fallbacks]
+    Enrich --> Card
+    Static --> Card
+    Charts --> Card
+    Card --> UI
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                         React UI (Vite)                         │
-│  Home (briefing)          Companion (chat + inline insights)      │
-│  · Quarter snapshot       · MessageList + BottomComposer        │
-│  · Attention Center       · KPI / Chart / Actions / Coach cards │
-│  · Ask Mitra dock         · Voice in (STT) + Listen out (TTS)   │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │
-                    Zustand (useAppStore)
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    processUserQuestion()                        │
-│   ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐    │
-│   │  analytics  │  │  coaching   │  │   conversation      │    │
-│   │  (data Qs)  │  │  (advice Qs)│  │ (Hi, thanks, etc.)  │    │
-│   └──────┬──────┘  └──────┬──────┘  └──────────┬──────────┘    │
-└──────────┼────────────────┼─────────────────────┼───────────────┘
-           │                │                     │
-           ▼                ▼                     ▼
-   Static analytics    Coach shell          Conversation shell
-   engine (source      + async Gemini       + async Gemini
-   of truth)           Coach layer          (optional)
-           │
-           ├─ classifyIntent → runQuery → buildInsight
-           └─ buildCharts → PlotlyChart (react-plotly.js)
+
+**ASCII overview (same flow):**
+
+```
+User
+ ↓
+Mitra UI (React)
+ ↓
+Intent Router — processUserQuestion()
+ ├─ Analytics Engine  → runQuery → buildInsight
+ ├─ Coach Engine      → coach shell
+ └─ Conversation Engine → friendly reply shell
+ ↓
+Insight Builder + Plotly Charts
+ ↓
+Response Card (inline in chat)
 ```
 
 **Design principle:** Numbers, KPIs, and chart data always come from the **static analytics engine** and fixture catalog. Gemini is an **additive layer** for coaching tone, conversational replies, and narrative polish — never the source of truth for metrics.
@@ -193,14 +234,22 @@ src/
 
 ---
 
-## 11. What we intentionally did not build
+## 11. Scope decisions
 
-- No SQL editor, no drag-and-drop dashboard builder
-- No auth, multi-tenant, or live warehouse connector (fixtures only)
-- No chart library other than Plotly
-- No server-side rendering or separate BFF (client-only MVP)
+The goal of this assignment was not to recreate a full BI platform.
 
-These boundaries keep scope aligned with a **focused BI companion** rather than a partial Looker clone.
+I intentionally focused on a smaller set of complete workflows rather than a large number of partially implemented features.
+
+The following capabilities were deliberately left out:
+
+- SQL editors
+- Dashboard builders
+- User management
+- Warehouse integrations
+- Multi-tenant architecture
+- Advanced reporting
+
+This allowed more time to be spent on conversational workflows, recommendations, multilingual support, and user experience quality.
 
 ---
 
